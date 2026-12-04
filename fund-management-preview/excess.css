@@ -1,0 +1,353 @@
+/* Scoped excess screens: the existing shell, cards, buttons and table remain the base. */
+body.fm-excess-active:not(.fm-excess-monitor-active) .review-account-switch{display:none}
+#fundTrackingPage .ex-card{border-radius:16px;border-color:#dce7f5}
+#fundTrackingPage .ex-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#fundTrackingPage .ex-grid.ex-search{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+#fundTrackingPage .ex-grid.ex-filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+#fundTrackingPage .ex-grid.ex-filters-record{grid-template-columns:repeat(3,minmax(0,1fr))}
+#fundTrackingPage .ex-grid label,#fmModalRoot .ex-dialog label{display:flex;flex-direction:column;gap:7px;min-width:0;color:#19385f;font-size:14px;font-weight:800}
+#fundTrackingPage .ex-grid :is(input,select,textarea),#fmModalRoot .ex-dialog :is(input,select,textarea){min-height:42px;border:1px solid #d2dff0;border-radius:10px;background:#fff;padding:8px 11px;color:#061c46;font-size:15px}
+#fundTrackingPage .ex-grid :is(input,select,textarea):focus-visible,#fmModalRoot .ex-dialog :is(input,select,textarea):focus-visible{outline:3px solid rgba(47,125,243,.24);border-color:#2f7df3}
+#fundTrackingPage .ex-grid textarea{min-height:92px;resize:vertical}
+#fundTrackingPage .ex-full{grid-column:1/-1}
+#fundTrackingPage .ex-search .fm-btn,#fundTrackingPage .ex-actions .fm-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px}
+#fundTrackingPage .ex-dashboard-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+#fundTrackingPage .ex-dashboard-controls,#fundTrackingPage .ex-dashboard-date-form{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px}
+#fundTrackingPage .ex-dashboard-toolbar label{display:flex;flex-direction:column;gap:7px;min-width:180px;color:#19385f;font-size:14px;font-weight:800}
+#fundTrackingPage .ex-dashboard-toolbar :is(select,input){min-height:42px;border:1px solid #d2dff0;border-radius:10px;background:#fff;padding:8px 11px;color:#061c46;font:500 15px 'Sarabun',sans-serif}
+#fundTrackingPage .ex-dashboard-toolbar :is(select,input):focus-visible{outline:3px solid rgba(47,125,243,.24);border-color:#2f7df3}
+#fundTrackingPage .ex-dashboard-toolbar .fm-btn,#fundTrackingPage .ex-entry-back .fm-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;white-space:nowrap}
+#fundTrackingPage .ex-entry-back{margin-bottom:18px}
+#fundTrackingPage .ex-search-description{margin:0 0 16px;color:#536d88;font-size:14px;line-height:1.5}
+#fundTrackingPage .ex-status-filter{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:16px;border:1px solid #d5e6f8;border-radius:12px;background:#f8fbff;padding:8px 11px}
+#fundTrackingPage .ex-status-filter-label{display:inline-flex;align-items:center;gap:5px;flex:none;color:#22649b;font-size:13px;font-weight:800;white-space:nowrap}
+#fundTrackingPage .ex-status-filter-label .material-icons-round{font-size:17px}
+#fundTrackingPage .ex-filter-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:16px}
+#fundTrackingPage .ex-filter-actions .fm-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px}
+#fundTrackingPage .ex-filter-actions .material-icons-round{font-size:19px}
+#fundTrackingPage .ex-status-chips{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#fundTrackingPage .ex-status-chip{--ex-chip-tone:#1458d6;--ex-chip-soft:#eaf2ff;--ex-chip-line:#c9ddfb;min-height:32px;border:1px solid var(--ex-chip-line);border-radius:999px;background:var(--ex-chip-soft);padding:5px 15px;color:var(--ex-chip-tone);font-family:'Sarabun',sans-serif;font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;box-shadow:0 1px 2px rgba(15,65,102,.07);cursor:pointer}
+#fundTrackingPage .ex-status-chip-recorded{--ex-chip-tone:#08794d;--ex-chip-soft:#def6e9;--ex-chip-line:#b9e3ce}
+#fundTrackingPage .ex-status-chip-waiting{--ex-chip-tone:#955600;--ex-chip-soft:#fff1d7;--ex-chip-line:#ebd5a7}
+#fundTrackingPage .ex-status-chip-approved{--ex-chip-tone:#08794d;--ex-chip-soft:#e3f6ea;--ex-chip-line:#b9e3ce}
+#fundTrackingPage .ex-status-chip-canceled{--ex-chip-tone:#ab4053;--ex-chip-soft:#fff0f2;--ex-chip-line:#efd0d8}
+#fundTrackingPage .ex-status-chip:hover{border-color:var(--ex-chip-tone);filter:brightness(.97)}
+#fundTrackingPage .ex-status-chip.is-active{border-color:var(--ex-chip-tone);background:var(--ex-chip-tone);color:#fff;box-shadow:0 2px 7px rgba(15,65,102,.18)}
+#fundTrackingPage .ex-status-chip.is-active:hover{filter:brightness(.9)}
+#fundTrackingPage .ex-status-chip:focus-visible{outline:3px solid rgba(47,125,243,.3);outline-offset:2px}
+@media(max-width:700px){#fundTrackingPage .ex-dashboard-toolbar{align-items:stretch;flex-direction:column}#fundTrackingPage .ex-dashboard-controls,#fundTrackingPage .ex-dashboard-date-form{align-items:stretch;flex-direction:column}#fundTrackingPage .ex-dashboard-toolbar .fm-btn{width:100%}}
+@media(max-width:700px){#fundTrackingPage .ex-filter-actions .fm-btn{flex:1 1 130px}}
+#fundTrackingPage .ex-hint,#fundTrackingPage .ex-empty,#fundTrackingPage .ex-error{font-size:14px;line-height:1.5}
+#fundTrackingPage .ex-hint{margin:12px 0 0;color:#536d88}
+#fundTrackingPage .ex-empty{margin:0;color:#536d88}
+#fundTrackingPage .ex-error,#fmModalRoot .ex-error{min-height:20px;color:#af3149;font-weight:700}
+#fundTrackingPage .ex-error:empty,#fmModalRoot .ex-error:empty{display:none}
+#fundTrackingPage .ex-data-grid,#fmModalRoot .ex-data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#fundTrackingPage .ex-data,#fmModalRoot .ex-data{min-width:0;border:1px solid #e2ebf6;border-radius:10px;background:#f8fbff;padding:11px 14px}
+#fundTrackingPage .ex-data span,#fmModalRoot .ex-data span{display:block;margin-bottom:5px;color:#506b87;font-size:14px;line-height:1.35}
+#fundTrackingPage .ex-data strong,#fmModalRoot .ex-data strong{display:block;min-height:24px;color:#061c46;font-family:'Sarabun',sans-serif;font-size:16px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+#fundTrackingPage .ex-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:18px}
+#fundTrackingPage .ex-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
+#fundTrackingPage .ex-kpis-approval{grid-template-columns:1fr}
+#fundTrackingPage .ex-kpi{min-width:0;border:1px solid #cfe1f5;border-radius:16px;background:linear-gradient(135deg,#fff 42%,#eaf3ff);padding:22px 24px;box-shadow:0 8px 22px rgba(15,65,102,.07)}
+#fundTrackingPage .ex-kpi-waiting{border-color:#f3d79d;background:linear-gradient(135deg,#fff 42%,#fff4db)}
+#fundTrackingPage .ex-kpi-canceled{border-color:#f2d5dc;background:linear-gradient(135deg,#fff 42%,#fff0f3)}
+#fundTrackingPage .ex-kpi-top{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+#fundTrackingPage .ex-kpi-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:13px;background:#dcecff;color:#1263bd}
+#fundTrackingPage .ex-kpi-canceled .ex-kpi-icon{background:#ffe2e8;color:#c03c57}
+#fundTrackingPage .ex-kpi-waiting .ex-kpi-icon{background:#fff0cc;color:#a3630c}
+#fundTrackingPage .ex-kpi-title{color:#17365e;font-size:18px;font-weight:800}
+#fundTrackingPage .ex-kpi-values{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+#fundTrackingPage .ex-kpi-values>div+div{border-left:1px solid #cbdcf0;padding-left:20px}
+#fundTrackingPage .ex-kpi-values small{display:block;color:#607792;font-size:13px;font-weight:700}
+#fundTrackingPage .ex-kpi-values strong,#fundTrackingPage .ex-kpi-values b{display:block;color:#0b4d91;font-size:29px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fundTrackingPage .ex-kpi-canceled .ex-kpi-values strong,#fundTrackingPage .ex-kpi-canceled .ex-kpi-values b{color:#b33652}
+#fundTrackingPage .ex-kpi-waiting .ex-kpi-values strong,#fundTrackingPage .ex-kpi-waiting .ex-kpi-values b{color:#99580d}
+#fundTrackingPage .ex-kpi-values em{font-size:14px;font-style:normal;font-weight:600;color:#607792}
+#fundTrackingPage .ex-table{min-width:1380px}
+#fundTrackingPage .ex-table thead th{background:#0077bd;color:#fff;border-bottom:1px solid #0067a6;font-size:13px!important;font-weight:900}
+#fundTrackingPage .ex-table thead button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;color:inherit;font:inherit;font-weight:inherit;cursor:pointer;text-align:inherit}
+#fundTrackingPage .ex-table thead button:hover{text-decoration:underline}
+#fundTrackingPage .ex-table thead button .material-icons-round{font-size:17px;line-height:1;color:#cfeeff}
+#fundTrackingPage .ex-table thead th[aria-sort] button .material-icons-round{color:#fff}
+#fundTrackingPage .ex-table .ex-reason{max-width:280px;white-space:normal;line-height:1.4}
+#fundTrackingPage .ex-status{display:inline-flex;border-radius:999px;background:#eaf2ff;padding:5px 8px;color:#315b83;font-size:13px;font-weight:700}
+#fundTrackingPage .ex-status.canceled{background:#fff0f2;color:#ab4053}
+#fundTrackingPage .ex-row-actions{display:flex;gap:7px;align-items:center}
+#fundTrackingPage .ex-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #cfe0f4;border-radius:10px;background:#eef5ff;color:#1458d6;cursor:pointer}
+#fundTrackingPage .ex-icon.red{border-color:#f5d8de;background:#fff1f3;color:#bd5265}
+#fundTrackingPage .ex-icon:hover{filter:brightness(.95);transform:translateY(-1px)}
+#fundTrackingPage .ex-icon:focus-visible,#fundTrackingPage .ex-table thead button:focus-visible{outline:3px solid #2f7df3;outline-offset:2px}
+#fundTrackingPage .ex-icon .material-icons-round{font-size:20px}
+#fundTrackingPage .ex-pagination,#fundTrackingPage .ex-pagination>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#fundTrackingPage .ex-pagination{margin-top:15px;color:#536d88;font-size:14px}
+#fmModalRoot .ex-dialog{width:min(100%,960px)}
+#fmModalRoot .ex-dialog .ex-data-grid{margin:14px 0}
+#fmModalRoot .ex-dialog h3{margin-top:20px}
+#fmModalRoot .ex-file-list{list-style:none;padding:0}
+#fmModalRoot .ex-file-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #e7edf5;padding:9px 0;overflow-wrap:anywhere}
+#fmModalRoot .ex-upload{margin:16px 0 7px}
+#fmModalRoot .ex-pdf{display:block;width:100%;height:min(66vh,680px);border:1px solid #dce7f5;border-radius:8px;background:#eef3f9}
+#fmModalRoot .ex-detail-dialog,#fmModalRoot .ex-cancel-dialog{display:flex;flex-direction:column;max-height:calc(100vh - 40px);padding:0;border:1px solid #dce7f5;border-radius:18px;overflow:hidden;box-shadow:0 28px 70px rgba(6,28,70,.28)}
+#fmModalRoot .ex-cancel-dialog{width:min(100%,580px)}
+#fmModalRoot .ex-modal-head{display:flex;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid #dce7f5;background:linear-gradient(110deg,#f5faff,#fff)}
+#fmModalRoot .ex-modal-mark{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:13px;background:#e1efff;color:#0963ad}
+#fmModalRoot .ex-modal-mark .material-icons-round{font-size:26px}
+#fmModalRoot .ex-modal-head>div{flex:1;min-width:0}
+#fmModalRoot .ex-modal-head h2{margin:0;color:#061c46;font-size:22px;line-height:1.35}
+#fmModalRoot .ex-modal-head p{margin:3px 0 0;color:#607792;font-size:14px}
+#fmModalRoot .ex-modal-danger{border-bottom-color:#f2d5dc;background:linear-gradient(110deg,#fff2f4,#fff)}
+#fmModalRoot .ex-modal-danger .ex-modal-mark{background:#ffe0e7;color:#bb3652}
+#fmModalRoot .ex-modal-close{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid #d6e4f4;border-radius:10px;background:#fff;color:#315b83;cursor:pointer}
+#fmModalRoot .ex-modal-close:hover,#fmModalRoot .ex-modal-close:focus-visible{background:#eaf2ff;outline:2px solid #b9d5f5}
+#fmModalRoot .ex-modal-body{min-height:0;overflow:auto;padding:22px 24px;background:#f8fbff}
+#fmModalRoot .ex-detail-summary{display:grid;grid-template-columns:1.4fr 1fr auto;align-items:center;gap:16px;border:1px solid #cfe2f6;border-radius:14px;background:#fff;padding:17px 20px}
+#fmModalRoot .ex-detail-summary>div>span,#fmModalRoot .ex-cancel-summary>span{display:block;color:#647c98;font-size:13px;font-weight:700}
+#fmModalRoot .ex-detail-summary strong{display:block;color:#07517f;font-size:20px;overflow-wrap:anywhere}
+#fmModalRoot .ex-detail-summary strong small,#fmModalRoot .ex-cancel-summary strong small{color:#607792;font-size:14px;font-weight:600}
+#fmModalRoot .ex-status{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:#e8f2ff;padding:7px 12px;color:#075ba1;font-size:13px;font-weight:800;white-space:nowrap}
+#fmModalRoot .ex-status.canceled{background:#ffebef;color:#b33652}
+#fmModalRoot .ex-modal-section{margin-top:18px;border:1px solid #dce7f5;border-radius:14px;background:#fff;padding:18px 20px}
+#fmModalRoot .ex-modal-section h3{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:#143b67;font-size:17px}
+#fmModalRoot .ex-modal-section h3 .material-icons-round{color:#0c6caf;font-size:21px}
+#fmModalRoot .ex-modal-section .ex-data-grid{margin:0}
+#fmModalRoot .ex-modal-section .ex-data{background:#f8fbff}
+#fmModalRoot .ex-detail-dialog .ex-detail-group+.ex-detail-group{margin-top:20px;padding-top:18px;border-top:1px solid #e5edf7}
+#fmModalRoot .ex-detail-dialog .ex-detail-group h4{margin:0 0 12px;color:#07517f;font-size:14px;font-weight:800}
+#fmModalRoot .ex-detail-dialog .ex-detail-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:0;margin:0}
+#fmModalRoot .ex-detail-dialog .ex-detail-item{min-width:0;margin:0;padding:11px 0;border-bottom:1px solid #edf2f8}
+#fmModalRoot .ex-detail-dialog .ex-detail-item:nth-last-child(-n+2){border-bottom:0}
+#fmModalRoot .ex-detail-dialog .ex-detail-wide{grid-column:1/-1}
+#fmModalRoot .ex-detail-dialog .ex-detail-item dt{margin:0 0 4px;color:#6a7f99;font-size:13px;font-weight:700;line-height:1.35}
+#fmModalRoot .ex-detail-dialog .ex-detail-item dd{margin:0;color:#102e55;font-family:'Sarabun',sans-serif;font-size:16px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+#fmModalRoot .ex-detail-dialog .ex-detail-money{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#fmModalRoot .ex-detail-dialog .ex-detail-money .ex-detail-item{border:1px solid #dceaf8;border-radius:11px;background:#f4f9ff;padding:12px 14px}
+#fmModalRoot .ex-detail-dialog .ex-detail-money .ex-detail-item:last-child{border-color:#b9dbf1;background:#eaf6ff}
+#fmModalRoot .ex-detail-dialog .ex-detail-money .ex-detail-item:last-child dd{color:#075ba1}
+#fmModalRoot .ex-file-list{margin:0}
+#fmModalRoot .ex-file-list li:last-child{border-bottom:0}
+#fmModalRoot .ex-file-name{display:inline-flex;align-items:center;gap:9px;min-width:0;color:#16385e;font-weight:700;overflow-wrap:anywhere}
+#fmModalRoot .ex-file-name .material-icons-round{color:#2782c4}
+#fmModalRoot .ex-file-list .fm-btn,#fmModalRoot .ex-upload-panel .fm-btn,#fmModalRoot .ex-modal-footer .fm-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:10px;font-weight:800}
+#fmModalRoot .ex-no-files{justify-content:flex-start;color:#6b819a}
+#fmModalRoot .ex-upload-panel{margin-top:16px;border-top:1px solid #e7edf5;padding-top:16px}
+#fmModalRoot .ex-upload-panel .ex-hint{margin:7px 0 12px}
+#fmModalRoot .ex-modal-footer{display:flex;justify-content:flex-end;gap:10px;padding:15px 24px;border-top:1px solid #dce7f5;background:#fff}
+#fmModalRoot .ex-cancel-summary{border:1px solid #f2d5dc;border-radius:13px;background:#fff;padding:16px 18px;margin-bottom:20px}
+#fmModalRoot .ex-cancel-summary strong{display:block;margin:3px 0 11px;color:#061c46;font-size:20px}
+#fmModalRoot .ex-cancel-summary>div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #f5e3e7;padding-top:10px;color:#5c7189;font-size:14px}
+#fmModalRoot .ex-cancel-summary b{color:#b33652;font-size:17px}
+#fmModalRoot .ex-cancel-label em{color:#c03c57;font-style:normal}
+#fmModalRoot .ex-cancel-label textarea{width:100%;min-height:110px;resize:vertical}
+#fmModalRoot .ex-confirm-cancel{border:1px solid #b93250;background:#c43d5a;color:#fff}
+#fmModalRoot .ex-confirm-cancel:hover{background:#aa2c48}
+#fmModalRoot .ex-confirm-cancel:focus-visible{outline:3px solid #f5b9c6;outline-offset:2px}
+@media(max-width:1150px){#fundTrackingPage .ex-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#fundTrackingPage .ex-grid.ex-filters-record{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#fundTrackingPage .ex-grid,#fundTrackingPage .ex-grid.ex-search,#fundTrackingPage .ex-grid.ex-filters,#fundTrackingPage .ex-grid.ex-filters-record,#fundTrackingPage .ex-kpis,#fundTrackingPage .ex-data-grid,#fmModalRoot .ex-data-grid{grid-template-columns:1fr}#fundTrackingPage .ex-actions{justify-content:stretch}#fundTrackingPage .ex-actions .fm-btn{flex:1 1 100%}#fundTrackingPage .ex-pagination{align-items:flex-start;flex-direction:column}#fmModalRoot .ex-file-list li{align-items:flex-start;flex-direction:column}}
+@media(max-width:700px){#fundTrackingPage .ex-kpi-values{grid-template-columns:1fr 1fr}#fmModalRoot .ex-detail-summary{grid-template-columns:1fr 1fr}#fmModalRoot .ex-detail-summary .ex-status{grid-column:1/-1;justify-self:start}#fmModalRoot .ex-modal-head,#fmModalRoot .ex-modal-body,#fmModalRoot .ex-modal-footer{padding-left:16px;padding-right:16px}#fmModalRoot .ex-modal-head h2{font-size:18px}#fmModalRoot .ex-modal-section{padding:15px}#fmModalRoot .ex-cancel-summary>div{flex-direction:column;gap:2px}}
+@media(max-width:700px){#fmModalRoot .ex-detail-dialog .ex-detail-money{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#fmModalRoot .ex-detail-dialog .ex-detail-list,#fmModalRoot .ex-detail-dialog .ex-detail-money{grid-template-columns:1fr}#fmModalRoot .ex-detail-dialog .ex-detail-item:nth-last-child(-n+2){border-bottom:1px solid #edf2f8}#fmModalRoot .ex-detail-dialog .ex-detail-item:last-child{border-bottom:0}}
+/* PDF preview uses the same blue controls and spacing as the Fund screens. */
+#fmModalRoot .ex-preview-dialog{width:min(1080px,100%);max-height:calc(100vh - 32px);padding:0;border:1px solid #dce7f5;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 26px 70px rgba(6,28,70,.28)}
+#fmModalRoot .ex-preview-header{display:flex;align-items:center;gap:13px;min-height:80px;padding:16px 20px;border-bottom:1px solid #dce7f5;background:#fff}
+#fmModalRoot .ex-preview-mark{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:#eaf2ff;color:#1458d6}
+#fmModalRoot .ex-preview-mark .material-icons-round{font-size:25px}
+#fmModalRoot .ex-preview-header>div{min-width:0;flex:1}
+#fmModalRoot .ex-preview-header h2{margin:0;color:#061c46;font-size:20px;font-weight:800;line-height:1.3}
+#fmModalRoot .ex-preview-header p{margin:3px 0 0;color:#536d88;font-size:13px}
+#fmModalRoot .ex-preview-close{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #dce7f5;border-radius:10px;background:#fff;color:#315b83;cursor:pointer}
+#fmModalRoot .ex-preview-close:hover{background:#eef5ff}
+#fmModalRoot .ex-preview-body{min-height:0;flex:1;overflow:auto;padding:16px;background:#f3f7ff}
+#fmModalRoot .ex-preview-body .ex-pdf{height:min(68vh,750px);min-height:400px;border:1px solid #dce7f5;border-radius:10px;background:#fff;box-shadow:0 4px 16px rgba(15,65,102,.08)}
+#fmModalRoot .ex-preview-footer{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid #dce7f5;background:#fff}
+#fmModalRoot .ex-preview-footer .fm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid #c6d9ef;border-radius:10px;padding:8px 16px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:none}
+#fmModalRoot .ex-preview-footer .fm-outline{background:#fff;color:#1458d6}
+#fmModalRoot .ex-preview-footer .fm-outline:hover{background:#eef5ff}
+#fmModalRoot .ex-preview-footer .fm-primary{border-color:#1458d6;background:#1458d6;color:#fff}
+#fmModalRoot .ex-preview-footer .fm-primary:hover{background:#0d4fca}
+#fmModalRoot .ex-preview-footer .material-icons-round{font-size:19px}
+#fmModalRoot .ex-preview-footer .fm-btn:focus-visible,#fmModalRoot .ex-preview-close:focus-visible{outline:3px solid rgba(47,125,243,.36);outline-offset:2px}
+@media(max-width:600px){#fmModalRoot .ex-preview-header{padding:12px}#fmModalRoot .ex-preview-header h2{font-size:17px}#fmModalRoot .ex-preview-body{padding:8px}#fmModalRoot .ex-preview-body .ex-pdf{min-height:330px;height:55vh}#fmModalRoot .ex-preview-footer{padding:10px;flex-wrap:wrap}#fmModalRoot .ex-preview-footer .fm-btn{flex:1 1 140px}}
+/* Excess entry details follow the supplied ClaimAgent form reference. */
+#fundTrackingPage .ex-claim-card,#fundTrackingPage .ex-entry-card{padding:24px 28px 28px}
+#fundTrackingPage .ex-section-heading{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+#fundTrackingPage .ex-section-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:12px;background:#eaf5fc;color:#0878b7}
+#fundTrackingPage .ex-section-icon .material-icons-round{font-size:25px}
+#fundTrackingPage .ex-section-heading>div{min-width:0;flex:1}
+#fundTrackingPage .ex-section-heading h2{margin:0 0 3px;color:#061c46;font-size:20px;font-weight:800;line-height:1.25}
+#fundTrackingPage .ex-section-heading p{margin:0;color:#667b96;font-size:14px;line-height:1.4}
+#fundTrackingPage .ex-found-pill{flex:none;border-radius:999px;background:#edf6fc;padding:6px 12px;color:#1373ac;font-size:13px;font-weight:800}
+#fundTrackingPage .ex-claim-grid{display:grid;row-gap:25px}
+#fundTrackingPage .ex-claim-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:26px}
+#fundTrackingPage .ex-claim-item{min-width:0}
+#fundTrackingPage .ex-claim-item span{display:block;margin-bottom:6px;color:#667b96;font-size:14px;line-height:1.4}
+#fundTrackingPage .ex-claim-item strong{display:block;min-height:24px;color:#061c46;font-family:'Sarabun',sans-serif;font-size:16px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+#fundTrackingPage .ex-claim-item strong.ex-accent{color:#0878b7}
+#fundTrackingPage .ex-ready-notice{display:flex;align-items:center;gap:9px;margin:0 0 22px;border-radius:10px;background:#eff7fc;padding:11px 14px;color:#365f80;font-size:14px;font-weight:700;line-height:1.4}
+#fundTrackingPage .ex-ready-notice .material-icons-round{color:#1385c5;font-size:20px}
+#fundTrackingPage .ex-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 24px}
+#fundTrackingPage .ex-entry-grid label{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;color:#45627d;font-size:14px;font-weight:800}
+#fundTrackingPage .ex-entry-grid label em,#fundTrackingPage .ex-entry-footer em{color:#d54355;font-style:normal}
+#fundTrackingPage .ex-entry-grid label.ex-entry-full{grid-column:1/-1}
+#fundTrackingPage .ex-entry-grid :is(input,select,textarea){width:100%;min-height:42px;border:1px solid #cbdcf0;border-radius:9px;background:#fff;padding:8px 12px;color:#061c46;font-size:16px;font-weight:500;box-shadow:none}
+#fundTrackingPage .ex-entry-grid textarea{min-height:104px;resize:vertical}
+#fundTrackingPage .ex-entry-grid :is(input,select,textarea):focus-visible{border-color:#167bc1;outline:3px solid rgba(22,123,193,.18)}
+#fundTrackingPage .ex-entry-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:24px;border-top:1px solid #e8eef6;padding-top:18px}
+#fundTrackingPage .ex-entry-footer>p{margin:0;color:#8494aa;font-size:13px;line-height:1.5}
+#fundTrackingPage .ex-entry-footer .ex-actions{display:flex;justify-content:flex-end;gap:8px;margin:0}
+#fundTrackingPage .ex-entry-footer .fm-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border:1px solid transparent;border-radius:9px;padding:8px 13px;font-size:14px;font-weight:800;white-space:nowrap}
+#fundTrackingPage .ex-entry-footer .fm-btn .material-icons-round{font-size:19px}
+#fundTrackingPage .ex-entry-footer .ex-print-btn{background:#063f63;color:#fff}
+#fundTrackingPage .ex-entry-footer .ex-print-btn:hover{background:#07517f}
+#fundTrackingPage .ex-entry-footer .ex-clear-btn{border-color:#d6e3f3;background:#fff;color:#07517f}
+#fundTrackingPage .ex-entry-footer .ex-clear-btn:hover{background:#eef6fd}
+#fundTrackingPage .ex-entry-footer .ex-save-btn{background:#0878b7;color:#fff}
+#fundTrackingPage .ex-entry-footer .ex-save-btn:hover{background:#075f99}
+@media(max-width:1050px){#fundTrackingPage .ex-claim-row{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+@media(max-width:650px){#fundTrackingPage .ex-claim-card,#fundTrackingPage .ex-entry-card{padding:18px}#fundTrackingPage .ex-section-heading{align-items:flex-start;flex-wrap:wrap}#fundTrackingPage .ex-found-pill{margin-left:62px}#fundTrackingPage .ex-claim-row,#fundTrackingPage .ex-entry-grid{grid-template-columns:1fr}#fundTrackingPage .ex-entry-grid label.ex-entry-full{grid-column:auto}#fundTrackingPage .ex-entry-footer .ex-actions{width:100%;flex-wrap:wrap}#fundTrackingPage .ex-entry-footer .fm-btn{flex:1 1 100%}}
+#fundTrackingPage .ex-history-amount{display:inline-flex;align-items:center;justify-content:flex-end;gap:9px;white-space:nowrap}
+#fundTrackingPage .ex-history-canceled{display:inline-flex;align-items:center;border-radius:999px;background:#fff0f2;padding:4px 9px;color:#ab4053;font-size:13px;font-weight:800;line-height:1.2}
+
+/* Monitor KPIs use the same status colors and hierarchy as the fund dashboards. */
+#fundTrackingPage .ex-kpi{--ex-tone:#1469bf;--ex-icon-bg:#deecff;--ex-wash:#edf6ff;--ex-border:#c8ddf4;position:relative;isolation:isolate;overflow:hidden;min-height:176px;border-color:var(--ex-border);background:linear-gradient(120deg,#fff 35%,var(--ex-wash));padding:21px 23px;box-shadow:0 10px 23px rgba(24,70,128,.09)}
+#fundTrackingPage .ex-kpi::before{content:'';position:absolute;z-index:-1;right:-5%;bottom:-72px;width:46%;height:145px;border-radius:70% 30% 0 0;background:rgba(96,169,238,.22);transform:rotate(-12deg)}
+#fundTrackingPage .ex-kpi::after{content:'';position:absolute;inset:0 0 auto;height:5px;background:var(--ex-tone)}
+#fundTrackingPage .ex-kpi-canceled{--ex-tone:#c53753;--ex-icon-bg:#ffe1e8;--ex-wash:#fff0f3;--ex-border:#f0cbd4;border-color:var(--ex-border)}
+#fundTrackingPage .ex-kpi-canceled::before{background:rgba(231,112,139,.2)}
+#fundTrackingPage .ex-kpi-top{margin-bottom:17px}
+#fundTrackingPage .ex-kpi-icon{width:49px;height:49px;border:1px solid var(--ex-border);border-radius:14px;background:var(--ex-icon-bg);color:var(--ex-tone)}
+#fundTrackingPage .ex-kpi-canceled .ex-kpi-icon{background:var(--ex-icon-bg);color:var(--ex-tone)}
+#fundTrackingPage .ex-kpi-title{color:#132e53}
+#fundTrackingPage .ex-kpi-values small{color:#526b87}
+#fundTrackingPage .ex-kpi-values strong,#fundTrackingPage .ex-kpi-values b,#fundTrackingPage .ex-kpi-canceled .ex-kpi-values strong,#fundTrackingPage .ex-kpi-canceled .ex-kpi-values b{color:var(--ex-tone)}
+#fundTrackingPage .ex-kpi-values em{color:#526b87}
+#fundTrackingPage .ex-kpis.ex-kpis-approval{grid-template-columns:repeat(3,minmax(0,1fr))}
+#fundTrackingPage .ex-kpi-approved{--ex-tone:#08794d;--ex-icon-bg:#e3f6ea;--ex-wash:#f0fbf4;--ex-border:#b9e3ce}
+#fundTrackingPage .ex-icon:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+#fundTrackingPage .ex-detail-page-footer .ex-request-btn:disabled{border-color:#b8c5d2;background:#b8c5d2;color:#fff;cursor:not-allowed}
+#fundTrackingPage .ex-request-requirement{margin:12px 0 0;border:1px solid #f0d5a1;border-radius:9px;background:#fff8e8;padding:9px 12px;color:#845005;font-size:13px;font-weight:800}
+@media(max-width:1100px){#fundTrackingPage .ex-kpis.ex-kpis-approval{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#fundTrackingPage .ex-kpis.ex-kpis-approval{grid-template-columns:1fr}}
+
+/* Approval flow states and actions for the excess monitor. */
+#fundTrackingPage .ex-status.recorded,#fmModalRoot .ex-status.recorded{background:#def6e9;color:#08794d}
+#fundTrackingPage .ex-status.waiting,#fmModalRoot .ex-status.waiting{background:#fff1d7;color:#955600}
+#fundTrackingPage .ex-status.approved,#fmModalRoot .ex-status.approved{background:#e3f6ea;color:#08794d}
+#fundTrackingPage .ex-icon.amber{border-color:#f2d8a5;background:#fff4de;color:#a56200}
+#fundTrackingPage .ex-icon.green{border-color:#bdebd5;background:#e6f8ef;color:#078353}
+#fmModalRoot .ex-workflow-dialog{width:min(100%,580px);display:flex;flex-direction:column;max-height:calc(100vh - 40px);padding:0;border:1px solid #dce7f5;border-radius:18px;overflow:hidden;box-shadow:0 28px 70px rgba(6,28,70,.28)}
+#fmModalRoot .ex-workflow-approve{width:min(100%,760px)}
+#fmModalRoot .ex-modal-request{border-bottom-color:#f0d7a7;background:linear-gradient(110deg,#fff8e9,#fff)}
+#fmModalRoot .ex-modal-request .ex-modal-mark{background:#fff0d0;color:#a56200}
+#fmModalRoot .ex-modal-approve{border-bottom-color:#bdebd5;background:linear-gradient(110deg,#eefbf4,#fff)}
+#fmModalRoot .ex-modal-approve .ex-modal-mark{background:#ddf5e7;color:#078353}
+#fmModalRoot .ex-workflow-summary{border:1px solid #dce7f5;border-radius:14px;background:#fff;padding:18px}
+#fmModalRoot .ex-workflow-summary>span{display:block;color:#607792;font-size:13px;font-weight:700}
+#fmModalRoot .ex-workflow-summary>strong{display:block;margin:3px 0 13px;color:#061c46;font-size:20px;overflow-wrap:anywhere}
+#fmModalRoot .ex-workflow-summary>strong small{font-size:14px;color:#607792}
+#fmModalRoot .ex-workflow-summary>div{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e9eff6;padding:9px 0;color:#526b87;font-size:14px}
+#fmModalRoot .ex-workflow-summary>div:last-child{padding-bottom:0}
+#fmModalRoot .ex-workflow-summary b{color:#07517f;font-size:17px}
+#fmModalRoot .ex-workflow-hint{margin:14px 0 0;border-radius:10px;background:#eef5ff;padding:12px 14px;color:#315b83;font-size:14px;line-height:1.5}
+#fmModalRoot .ex-approval-fields{display:grid;grid-template-columns:1fr 180px;gap:14px;margin-top:18px}
+#fmModalRoot .ex-approval-fields label{color:#19385f;font-size:14px;font-weight:800}
+#fmModalRoot .ex-approval-fields label em{color:#c43d5a;font-style:normal}
+#fmModalRoot .ex-approval-fields select,#fmModalRoot .ex-approval-fields input{width:100%;min-height:42px;border:1px solid #cbdcf0;border-radius:10px;background:#fff;padding:8px 10px;color:#061c46;font-size:15px}
+#fmModalRoot .ex-approval-fields input{text-align:right;font-variant-numeric:tabular-nums}
+#fmModalRoot .ex-approval-fields .ex-approval-note{grid-column:1/-1}
+#fmModalRoot .ex-approval-fields textarea{width:100%;min-height:88px;resize:vertical;border:1px solid #cbdcf0;border-radius:10px;background:#fff;padding:10px 12px;color:#061c46;font-size:15px}
+#fmModalRoot .ex-approval-fields :is(select,input,textarea):focus-visible{outline:3px solid rgba(47,125,243,.24);border-color:#2f7df3}
+#fmModalRoot .ex-approval-documents{margin-top:18px;border:1px solid #dce7f5;border-radius:13px;background:#fff;padding:16px}
+#fmModalRoot .ex-approval-documents h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#143b67;font-size:16px}
+#fmModalRoot .ex-approval-documents h3 .material-icons-round{color:#0c6caf;font-size:20px}
+#fmModalRoot .ex-approval-documents h3 span:last-child{margin-left:auto;border-radius:999px;background:#eaf4fb;padding:4px 9px;color:#075ba1;font-size:13px}
+#fmModalRoot .ex-approval-file-list{list-style:none;margin:0;padding:0}
+#fmModalRoot .ex-approval-file-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e7edf5;padding:10px 0}
+#fmModalRoot .ex-approval-file-list .fm-btn,#fmModalRoot .ex-attachment-preview .fm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;border-radius:9px;white-space:nowrap}
+#fmModalRoot .ex-attachment-preview{margin-top:12px;border:1px solid #cbdcf0;border-radius:10px;background:#f4f9ff;padding:12px}
+#fmModalRoot .ex-attachment-preview[hidden]{display:none}
+#fmModalRoot .ex-attachment-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;color:#16385e;font-size:14px}
+#fmModalRoot .ex-attachment-preview-head strong{min-width:0;overflow-wrap:anywhere}
+#fmModalRoot .ex-attachment-preview iframe{display:block;width:100%;height:360px;border:1px solid #dce7f5;border-radius:8px;background:#fff}
+#fmModalRoot .ex-attachment-preview img{display:block;max-width:100%;max-height:460px;margin:auto;border-radius:8px}
+#fmModalRoot .ex-attachment-preview p{margin:4px 0;color:#526b87;font-size:14px}
+#fmModalRoot #exApproveError{margin:8px 0 0}
+#fmModalRoot .ex-request-btn,#fmModalRoot .ex-approve-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:10px;padding:8px 15px;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+#fmModalRoot .ex-request-btn{border:1px solid #b6780a;background:#bd7b0b}
+#fmModalRoot .ex-request-btn:hover{background:#a96800}
+#fmModalRoot .ex-approve-btn{border:1px solid #078353;background:#078353}
+#fmModalRoot .ex-approve-btn:hover{background:#046943}
+#fmModalRoot .ex-request-btn:focus-visible,#fmModalRoot .ex-approve-btn:focus-visible{outline:3px solid #8fc7f6;outline-offset:2px}
+@media(max-width:700px){#fmModalRoot .ex-modal-footer{flex-wrap:wrap}#fmModalRoot .ex-workflow-summary>div{align-items:flex-start}}
+@media(max-width:600px){#fmModalRoot .ex-approval-fields{grid-template-columns:1fr}}
+@media(max-width:600px){#fmModalRoot .ex-approval-file-list li,#fmModalRoot .ex-attachment-preview-head{align-items:flex-start;flex-direction:column}#fmModalRoot .ex-attachment-preview iframe{height:300px}}
+
+/* Fixed tooltip stays visible above the horizontally scrolling action table. */
+#exActionTooltip{position:fixed;z-index:11000;max-width:min(220px,calc(100vw - 16px));border:1px solid #2b5b86;border-radius:8px;background:#063f63;padding:7px 10px;color:#fff;font:700 13px/1.35 'Sarabun',sans-serif;text-align:center;white-space:normal;box-shadow:0 8px 22px rgba(6,28,70,.22);pointer-events:none}
+#exActionTooltip[hidden]{display:none}
+@media(max-width:600px){#fundTrackingPage .ex-grid :is(input,select,textarea),#fmModalRoot .ex-dialog :is(input,select,textarea){font-size:16px}#fundTrackingPage .ex-kpi{min-height:150px;padding:17px}#fundTrackingPage .ex-claim-card,#fundTrackingPage .ex-entry-card{padding:17px}#fundTrackingPage .ex-section-heading{gap:10px}#fundTrackingPage .ex-found-pill{margin-left:0}#fundTrackingPage .ex-entry-footer .ex-actions{width:100%}#fundTrackingPage .ex-pagination>div{width:100%;justify-content:space-between}#fmModalRoot .ex-detail-dialog,#fmModalRoot .ex-cancel-dialog,#fmModalRoot .ex-workflow-dialog,#fmModalRoot .ex-preview-dialog{width:100%;max-height:100vh;max-height:100dvh;border-radius:18px 18px 0 0}#fmModalRoot .ex-modal-body{overscroll-behavior:contain}#fmModalRoot .ex-modal-footer,#fmModalRoot .ex-preview-footer{padding-bottom:calc(14px + env(safe-area-inset-bottom))}#fmModalRoot .ex-modal-footer .fm-btn{flex:1 1 130px;min-height:44px}#fmModalRoot .ex-file-list .fm-btn,#fmModalRoot .ex-approval-file-list .fm-btn{min-height:44px}}
+@media(max-width:520px){#fmModalRoot .ex-detail-summary{grid-template-columns:1fr;gap:12px}#fmModalRoot .ex-detail-summary .ex-status{grid-column:auto}#fmModalRoot .ex-modal-head{gap:10px}#fmModalRoot .ex-modal-mark{width:40px;height:40px}#fmModalRoot .ex-approval-documents{padding:12px}#fmModalRoot .ex-approval-file-list li{align-items:stretch}#fmModalRoot .ex-approval-file-list .fm-btn{width:100%}}
+@media(max-width:380px){#fundTrackingPage .ex-kpi-values{grid-template-columns:1fr;gap:8px}#fundTrackingPage .ex-kpi-values>div+div{border-left:0;border-top:1px solid #cbdcf0;padding:8px 0 0}#fundTrackingPage .ex-kpi-values strong,#fundTrackingPage .ex-kpi-values b{font-size:25px}}
+
+/* Attachment picker in the excess detail dialog. */
+#fmModalRoot .ex-upload-panel .ex-upload-title{display:block;margin-bottom:8px;color:#19385f;font-size:14px;font-weight:800}
+#fmModalRoot .ex-upload-picker{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;border:1px solid #c9dcf0;border-radius:11px;background:#f7fbff;padding:7px 9px}
+#fmModalRoot .ex-dialog .ex-upload-input{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);padding:0;border:0;white-space:nowrap}
+#fmModalRoot .ex-dialog .ex-upload-choose{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;flex:none;min-height:38px;margin:0;border:1px solid #b9d3f0;border-radius:8px;background:#eaf3ff;padding:7px 13px;color:#1458d6;font-size:14px;font-weight:800;line-height:1.2;cursor:pointer;transition:background .16s,border-color .16s}
+#fmModalRoot .ex-upload-choose .material-icons-round{font-size:19px}
+#fmModalRoot .ex-upload-choose:hover{border-color:#7dafec;background:#dcecff}
+#fmModalRoot .ex-upload-input:focus-visible+.ex-upload-choose{outline:3px solid #2f7df3;outline-offset:2px}
+#fmModalRoot .ex-upload-selection{min-width:0;color:#506b87;font-size:13px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+#fmModalRoot .ex-upload-panel .ex-upload-submit{min-width:145px;border:1px solid #1458d6;border-radius:9px;background:#1458d6;padding:8px 15px;color:#fff;font-size:14px;box-shadow:0 3px 8px rgba(20,88,214,.16);cursor:pointer}
+#fmModalRoot .ex-upload-panel .ex-upload-submit:hover:not(:disabled){border-color:#0d4fca;background:#0d4fca}
+#fmModalRoot .ex-upload-panel .ex-upload-submit:focus-visible{outline:3px solid #2f7df3;outline-offset:2px}
+#fmModalRoot .ex-upload-panel .ex-upload-submit:disabled{border-color:#d4dfed;background:#e9eff7;color:#61768f;box-shadow:none;cursor:not-allowed}
+@media(max-width:520px){#fmModalRoot .ex-upload-picker{align-items:stretch;flex-direction:column}#fmModalRoot .ex-dialog .ex-upload-choose{width:100%;min-height:44px}#fmModalRoot .ex-upload-selection{width:100%}#fmModalRoot .ex-upload-panel .ex-upload-submit{width:100%;min-height:44px}}
+@media(prefers-reduced-motion:reduce){#fmModalRoot .ex-dialog .ex-upload-choose{transition:none}}
+
+/* Full-page view for a saved excess record. */
+#fundTrackingPage .ex-detail-page{padding:0;overflow:hidden}
+#fundTrackingPage .ex-detail-page-head{display:flex;align-items:center;gap:14px;border-bottom:1px solid #dce7f5;background:linear-gradient(110deg,#f5faff,#fff);padding:20px 24px}
+#fundTrackingPage .ex-detail-page-head .ex-modal-mark{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:13px;background:#e1efff;color:#0963ad}
+#fundTrackingPage .ex-detail-page-head h2{margin:0;color:#061c46;font-size:22px;line-height:1.35}
+#fundTrackingPage .ex-detail-page-head p{margin:3px 0 0;color:#607792;font-size:14px}
+#fundTrackingPage .ex-detail-page-body{padding:22px 24px;background:#f8fbff}
+#fundTrackingPage .ex-detail-page .ex-detail-summary{display:grid;grid-template-columns:1.4fr 1fr auto;align-items:center;gap:16px;border:1px solid #cfe2f6;border-radius:14px;background:#fff;padding:17px 20px}
+#fundTrackingPage .ex-detail-page .ex-detail-summary>div>span{display:block;color:#647c98;font-size:13px;font-weight:700}
+#fundTrackingPage .ex-detail-page .ex-detail-summary strong{display:block;color:#07517f;font-size:20px;overflow-wrap:anywhere}
+#fundTrackingPage .ex-detail-page .ex-detail-summary strong small{color:#607792;font-size:14px;font-weight:600}
+#fundTrackingPage .ex-detail-page .ex-modal-section{margin-top:18px;border:1px solid #dce7f5;border-radius:14px;background:#fff;padding:18px 20px}
+#fundTrackingPage .ex-detail-page .ex-modal-section h3{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:#143b67;font-size:17px}
+#fundTrackingPage .ex-detail-page .ex-modal-section h3 .material-icons-round{color:#0c6caf;font-size:21px}
+#fundTrackingPage .ex-detail-page .ex-detail-group+.ex-detail-group{margin-top:20px;padding-top:18px;border-top:1px solid #e5edf7}
+#fundTrackingPage .ex-detail-page .ex-detail-group h4{margin:0 0 12px;color:#07517f;font-size:14px;font-weight:800}
+#fundTrackingPage .ex-detail-page .ex-detail-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;margin:0}
+#fundTrackingPage .ex-detail-page .ex-detail-item{min-width:0;margin:0;padding:11px 0;border-bottom:1px solid #edf2f8}
+#fundTrackingPage .ex-detail-page .ex-detail-wide{grid-column:1/-1}
+#fundTrackingPage .ex-detail-page .ex-detail-item dt{margin:0 0 4px;color:#6a7f99;font-size:13px;font-weight:700;line-height:1.35}
+#fundTrackingPage .ex-detail-page .ex-detail-item dd{margin:0;color:#102e55;font-family:'Sarabun',sans-serif;font-size:16px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+#fundTrackingPage .ex-detail-page .ex-detail-money{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#fundTrackingPage .ex-detail-page .ex-detail-money .ex-detail-item{border:1px solid #dceaf8;border-radius:11px;background:#f4f9ff;padding:12px 14px}
+#fundTrackingPage .ex-detail-page .ex-detail-money .ex-detail-item:last-child{border-color:#b9dbf1;background:#eaf6ff}
+#fundTrackingPage .ex-detail-page .ex-detail-money .ex-detail-item:last-child dd{color:#075ba1}
+#fundTrackingPage .ex-detail-page .ex-file-list{list-style:none;margin:0;padding:0}
+#fundTrackingPage .ex-detail-page .ex-file-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #e7edf5;padding:9px 0;overflow-wrap:anywhere}
+#fundTrackingPage .ex-detail-page .ex-file-list li:last-child{border-bottom:0}
+#fundTrackingPage .ex-detail-page .ex-file-name{display:inline-flex;align-items:center;gap:9px;min-width:0;color:#16385e;font-weight:700;overflow-wrap:anywhere}
+#fundTrackingPage .ex-detail-page .ex-file-name .material-icons-round{color:#2782c4}
+#fundTrackingPage .ex-detail-page .ex-no-files{justify-content:flex-start;color:#6b819a}
+#fundTrackingPage .ex-detail-page .ex-file-list .fm-btn,#fundTrackingPage .ex-detail-page .ex-upload-submit,#fundTrackingPage .ex-detail-page-footer .fm-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:10px;font-weight:800}
+#fundTrackingPage .ex-detail-page .ex-upload-panel{margin-top:16px;border-top:1px solid #e7edf5;padding-top:16px}
+#fundTrackingPage .ex-detail-page .ex-upload-title{display:block;margin-bottom:8px;color:#19385f;font-size:14px;font-weight:800}
+#fundTrackingPage .ex-detail-page .ex-upload-picker{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;border:1px solid #c9dcf0;border-radius:11px;background:#f7fbff;padding:7px 9px}
+#fundTrackingPage .ex-detail-page .ex-upload-input{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);padding:0;border:0;white-space:nowrap}
+#fundTrackingPage .ex-detail-page .ex-upload-choose{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;min-height:38px;margin:0;border:1px solid #b9d3f0;border-radius:8px;background:#eaf3ff;padding:7px 13px;color:#1458d6;font-size:14px;font-weight:800;cursor:pointer}
+#fundTrackingPage .ex-detail-page .ex-upload-input:focus-visible+.ex-upload-choose{outline:3px solid #2f7df3;outline-offset:2px}
+#fundTrackingPage .ex-detail-page .ex-upload-selection{min-width:0;color:#506b87;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+#fundTrackingPage .ex-detail-page .ex-upload-panel .ex-hint{margin:7px 0 12px}
+#fundTrackingPage .ex-detail-page .ex-upload-submit{min-width:145px;border:1px solid #1458d6;background:#1458d6;padding:8px 15px;color:#fff;font-size:14px;cursor:pointer}
+#fundTrackingPage .ex-detail-page .ex-upload-submit:disabled{border-color:#d4dfed;background:#e9eff7;color:#61768f;cursor:not-allowed}
+#fundTrackingPage .ex-detail-page-footer{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid #dce7f5;padding:15px 24px}
+#fundTrackingPage .ex-detail-page-footer .ex-request-btn{border:1px solid #b6780a;background:#bd7b0b;color:#fff}
+@media(max-width:700px){#fundTrackingPage .ex-detail-page .ex-detail-summary{grid-template-columns:1fr 1fr}#fundTrackingPage .ex-detail-page .ex-detail-summary .ex-status{grid-column:1/-1;justify-self:start}#fundTrackingPage .ex-detail-page .ex-detail-money{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#fundTrackingPage .ex-detail-page-head,#fundTrackingPage .ex-detail-page-body,#fundTrackingPage .ex-detail-page-footer{padding-left:16px;padding-right:16px}#fundTrackingPage .ex-detail-page .ex-detail-summary,#fundTrackingPage .ex-detail-page .ex-detail-list,#fundTrackingPage .ex-detail-page .ex-detail-money{grid-template-columns:1fr}#fundTrackingPage .ex-detail-page .ex-detail-summary .ex-status{grid-column:auto}#fundTrackingPage .ex-detail-page .ex-file-list li,#fundTrackingPage .ex-detail-page .ex-upload-picker{align-items:stretch;flex-direction:column}#fundTrackingPage .ex-detail-page .ex-upload-choose,#fundTrackingPage .ex-detail-page .ex-upload-submit{width:100%}}

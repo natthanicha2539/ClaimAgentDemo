@@ -1,0 +1,100 @@
+/* Fund requisition preview: Project billing colors within the existing Fund shell. */
+#fundTrackingPage .fb-page{min-width:0}
+#fundTrackingPage .fb-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
+#fundTrackingPage .fb-summary-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;border:1px solid #c7ddf5;border-radius:16px;background:linear-gradient(120deg,#fff 35%,#edf6ff);padding:19px 22px;box-shadow:0 9px 22px rgba(24,70,128,.08)}
+#fundTrackingPage .fb-summary-card.fb-amount{border-color:#d7d2f3;background:linear-gradient(120deg,#fff 35%,#f2f0ff)}
+#fundTrackingPage .fb-summary-card>div{min-width:0}
+#fundTrackingPage .fb-summary-card span:first-child{display:block;color:#526b87;font-size:14px;font-weight:800}
+#fundTrackingPage .fb-summary-card strong{display:block;margin:5px 0;color:#075ba1;font-size:30px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fundTrackingPage .fb-summary-card.fb-amount strong{color:#5550a7}
+#fundTrackingPage .fb-summary-card small{color:#657b97;font-size:13px;font-weight:700}
+#fundTrackingPage .fb-summary-icon{display:grid!important;place-items:center;flex:none;width:50px;height:50px;border-radius:13px;background:#dfedff;color:#075ba1}
+#fundTrackingPage .fb-amount .fb-summary-icon{background:#eae5ff;color:#5550a7}
+#fundTrackingPage .fb-summary-icon .material-icons-round{font-size:27px}
+#fundTrackingPage .fb-search .fm-section-head h2{display:flex;align-items:center;gap:8px}
+#fundTrackingPage .fb-search .fm-section-head h2 .material-icons-round{color:#1458d6}
+#fundTrackingPage .fb-search-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#fundTrackingPage .fb-search-grid label,#fundTrackingPage .fb-type-field{display:flex;flex-direction:column;gap:7px;color:#365474;font-size:14px;font-weight:800}
+#fundTrackingPage .fb-type-field{grid-column:1/-1}
+#fundTrackingPage .fb-search-grid :is(input,select){min-height:42px;border:1px solid #cbdcf0;border-radius:9px;background:#fff;color:#102b53;font-size:15px}
+#fundTrackingPage .fb-search-grid :is(input,select):focus-visible,#fundTrackingPage .fb-segments button:focus-visible{outline:3px solid rgba(47,125,243,.24);border-color:#2f7df3}
+#fundTrackingPage .fb-segments{display:inline-flex;align-self:flex-start;overflow:hidden;border:1px solid #cbdcf0;border-radius:10px;background:#fff}
+#fundTrackingPage .fb-segments button{min-height:42px;border:0;border-right:1px solid #cbdcf0;background:#fff;padding:8px 17px;color:#315b83;font-weight:800;cursor:pointer}
+#fundTrackingPage .fb-segments button:last-child{border-right:0}
+#fundTrackingPage .fb-segments button.active{background:#075f99;color:#fff}
+#fundTrackingPage .fb-query{grid-column:1/-1;display:grid;grid-template-columns:minmax(150px,.8fr) minmax(220px,1.7fr) auto;align-items:end;gap:14px}
+#fundTrackingPage .fb-query .fm-btn,#fundTrackingPage .fb-confirm{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px}
+#fundTrackingPage .fb-selection{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:20px;border:1px solid #c9def4;border-radius:15px;background:linear-gradient(110deg,#eef7ff,#f6f6ff);padding:17px 20px}
+#fundTrackingPage .fb-selection-title{display:flex;align-items:center;gap:8px;flex:1 1 210px;color:#173a60;font-size:17px;font-weight:900}
+#fundTrackingPage .fb-selection-title .material-icons-round{color:#1268b8}
+#fundTrackingPage .fb-selection-values{display:flex;gap:10px;flex:1 1 330px}
+#fundTrackingPage .fb-selection-values>div{min-width:0;flex:1;border:1px solid #dce7f5;border-radius:11px;background:#fff;padding:10px 12px}
+#fundTrackingPage .fb-selection-values small{display:block;color:#627994;font-size:13px;font-weight:700}
+#fundTrackingPage .fb-selection-values strong{display:block;color:#0b4f8e;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fundTrackingPage .fb-selection-values strong span{color:#627994;font-size:13px;font-weight:700}
+#fundTrackingPage .fb-confirm{background:#078353;color:#fff}
+#fundTrackingPage .fb-confirm:hover{background:#066c45}
+#fundTrackingPage .fb-confirm:disabled{background:#b9c6d4;color:#fff;cursor:not-allowed}
+#fundTrackingPage .fb-table{min-width:1110px}
+#fundTrackingPage .fb-table th{background:#eaf3ff;color:#254d76}
+#fundTrackingPage .fb-table td{vertical-align:middle}
+#fundTrackingPage .fb-table td small{display:block;color:#7389a1;font-size:12px}
+#fundTrackingPage .fb-table input[type=checkbox]{width:18px;height:18px;min-height:18px;accent-color:#075f99;cursor:pointer}
+#fundTrackingPage .fb-status{display:inline-flex;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:800}
+#fundTrackingPage .fb-status.pending{background:#fff1d7;color:#955600}
+#fundTrackingPage .fb-status.done{background:#def6e9;color:#08794d}
+#fundTrackingPage .fb-detail-button{display:grid;place-items:center;width:38px;height:38px;border:1px solid #cfe0f4;border-radius:10px;background:#eef5ff;color:#1458d6;cursor:pointer}
+#fundTrackingPage .fb-detail-button:hover{background:#dfeeff}
+#fundTrackingPage .fb-detail-button:focus-visible{outline:3px solid #2f7df3;outline-offset:2px}
+#fmModalRoot .fb-dialog{display:flex;flex-direction:column;width:min(100%,760px);max-height:calc(100vh - 40px);overflow:hidden;padding:0;border:1px solid #dce7f5;border-radius:18px}
+#fmModalRoot .fb-modal-head{display:flex;align-items:center;gap:13px;border-bottom:1px solid #dce7f5;background:linear-gradient(110deg,#f2f8ff,#fff);padding:18px 22px}
+#fmModalRoot .fb-modal-head>div{flex:1;min-width:0}
+#fmModalRoot .fb-modal-head h2{margin:0;color:#061c46;font-size:21px}
+#fmModalRoot .fb-modal-head p{margin:3px 0 0;color:#667b96;font-size:14px;overflow-wrap:anywhere}
+#fmModalRoot .fb-modal-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#e1efff;color:#0963ad}
+#fmModalRoot .fb-modal-head>button{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid #d6e4f4;border-radius:10px;background:#fff;color:#315b83;cursor:pointer}
+#fmModalRoot .fb-modal-body{min-height:0;overflow:auto;background:#f8fbff;padding:20px 22px}
+#fmModalRoot .fb-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#fmModalRoot .fb-detail-grid>div{min-width:0;border:1px solid #e2ebf6;border-radius:10px;background:#fff;padding:11px 13px}
+#fmModalRoot .fb-detail-grid span{display:block;margin-bottom:4px;color:#647c98;font-size:13px;font-weight:700}
+#fmModalRoot .fb-detail-grid strong{display:block;color:#102e55;font-size:16px;overflow-wrap:anywhere}
+#fmModalRoot .fb-confirm-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+#fmModalRoot .fb-confirm-summary>div{border:1px solid #cbdff3;border-radius:12px;background:#fff;padding:13px 15px}
+#fmModalRoot .fb-confirm-summary small{display:block;color:#617b96;font-size:13px}
+#fmModalRoot .fb-confirm-summary strong{display:block;color:#075ba1;font-size:23px;overflow-wrap:anywhere}
+#fmModalRoot .fb-dialog .fm-tablewrap{max-width:100%;overflow-x:auto;border:1px solid #dce7f5;border-radius:10px}
+#fmModalRoot .fb-dialog table{width:100%;min-width:570px;border-collapse:collapse;font-size:14px}
+#fmModalRoot .fb-dialog th,#fmModalRoot .fb-dialog td{border-bottom:1px solid #e8eef6;padding:10px 12px;text-align:left;white-space:nowrap}
+#fmModalRoot .fb-dialog th{background:#eaf3ff;color:#254d76;font-weight:800}
+#fmModalRoot .fb-dialog tr:last-child td{border-bottom:0}
+#fmModalRoot .fb-dialog .fm-num{text-align:right}
+#fmModalRoot .fb-modal-footer{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid #dce7f5;background:#fff;padding:14px 22px}
+#fmModalRoot .fb-modal-footer .fm-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border:1px solid #c6d9ef;border-radius:9px;background:#fff;padding:8px 16px;color:#1458d6;font-weight:800;cursor:pointer}
+#fmModalRoot .fb-modal-footer .fm-btn.fm-primary{border-color:#0878b7;background:#0878b7;color:#fff}
+#fmModalRoot .fb-modal-footer .fm-btn:hover{filter:brightness(.96)}
+#fmModalRoot .fb-modal-footer .fm-btn:focus-visible,#fmModalRoot .fb-modal-head>button:focus-visible{outline:3px solid #7eb8e8;outline-offset:2px}
+#fmModalRoot .fb-validation-dialog{width:min(100%,1080px)}
+#fmModalRoot .fb-validation-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+#fmModalRoot .fb-validation-summary>div{display:flex;align-items:baseline;gap:8px;border:1px solid #c9def4;border-radius:13px;background:#f0f7ff;padding:14px 17px}
+#fmModalRoot .fb-validation-summary>div:last-child{border-color:#f6d3d8;background:#fff4f5}
+#fmModalRoot .fb-validation-summary span{color:#526b87;font-size:14px;font-weight:800}
+#fmModalRoot .fb-validation-summary strong{margin-left:auto;color:#075ba1;font-size:27px;line-height:1;font-weight:900}
+#fmModalRoot .fb-validation-summary>div:last-child strong{color:#be263b}
+#fmModalRoot .fb-validation-summary small{color:#657b97;font-size:13px}
+#fmModalRoot .fb-validation-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:#173a60}
+#fmModalRoot .fb-validation-toolbar>div{display:flex;gap:3px;border:1px solid #cbdcf0;border-radius:10px;background:#eef5fd;padding:3px}
+#fmModalRoot .fb-validation-toolbar button{border:0;border-radius:7px;background:transparent;padding:7px 14px;color:#365474;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+#fmModalRoot .fb-validation-toolbar button[aria-pressed=true]{background:#075f99;color:#fff;box-shadow:0 2px 5px rgba(7,81,127,.18)}
+#fmModalRoot .fb-validation-table-wrap{max-height:420px;overflow:auto}
+#fmModalRoot .fb-validation-dialog table{min-width:850px}
+#fmModalRoot .fb-validation-dialog th{position:sticky;top:0;z-index:1}
+#fmModalRoot .fb-validation-dialog td{vertical-align:top;white-space:normal}
+#fmModalRoot .fb-validation-dialog td:nth-child(5){min-width:190px;color:#9d3c40;line-height:1.5}
+#fmModalRoot .fb-check-status{display:inline-flex;border-radius:999px;padding:4px 9px;font-size:13px;font-weight:800;white-space:nowrap}
+#fmModalRoot .fb-check-status.pass{background:#ddf6e8;color:#117245}
+#fmModalRoot .fb-check-status.fail{background:#ffe8e9;color:#b52334}
+#fmModalRoot .fb-validation-dialog .fb-modal-footer .fm-btn:disabled{opacity:.45;cursor:not-allowed}
+#fmModalRoot .fb-validation-toolbar button:focus-visible,#fmModalRoot .fb-validation-table-wrap:focus-visible{outline:3px solid #2f7df3;outline-offset:2px}
+@media(max-width:900px){#fundTrackingPage .fb-search-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#fundTrackingPage .fb-summary,#fundTrackingPage .fb-search-grid,#fundTrackingPage .fb-query{grid-template-columns:1fr}#fundTrackingPage .fb-summary-card strong{font-size:26px}#fundTrackingPage .fb-segments{width:100%}#fundTrackingPage .fb-segments button{flex:1;min-width:0;padding:8px 10px}#fundTrackingPage .fb-query .fm-btn,#fundTrackingPage .fb-confirm{width:100%;min-height:44px}#fundTrackingPage .fb-selection{padding:14px}#fundTrackingPage .fb-selection-values{flex-direction:column}#fundTrackingPage .fb-search-grid :is(input,select){font-size:16px}#fmModalRoot .fb-dialog{width:100%;max-height:100dvh;border-radius:18px 18px 0 0}#fmModalRoot .fb-modal-head,#fmModalRoot .fb-modal-body,#fmModalRoot .fb-modal-footer{padding-left:16px;padding-right:16px}#fmModalRoot .fb-detail-grid,#fmModalRoot .fb-confirm-summary{grid-template-columns:1fr}#fmModalRoot .fb-modal-footer{padding-bottom:calc(14px + env(safe-area-inset-bottom))}#fmModalRoot .fb-modal-footer .fm-btn{flex:1}}
+@media(max-width:600px){#fmModalRoot .fb-validation-summary{gap:8px}#fmModalRoot .fb-validation-summary>div{display:block;padding:11px}#fmModalRoot .fb-validation-summary strong{display:inline-block;margin:5px 5px 0 0;font-size:25px}#fmModalRoot .fb-validation-toolbar{align-items:flex-start;flex-direction:column}#fmModalRoot .fb-validation-dialog .fb-modal-footer{flex-wrap:wrap}}
