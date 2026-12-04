@@ -1,0 +1,39 @@
+#billingTrackingListPage{min-height:calc(100vh - 90px);padding:22px;background:#f3f7fb;color:#102d4e;font-family:Sarabun,Arial,sans-serif}
+#billingTrackingListPage *{box-sizing:border-box}
+#billingTrackingListPage .btl-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;border-radius:18px;background:linear-gradient(112deg,#0f376c,#1558b5 58%,#2b7cf1);padding:26px 30px;color:#fff;box-shadow:0 12px 30px rgba(7,63,111,.17)}
+#billingTrackingListPage .btl-hero p{margin:0 0 5px;opacity:.8;font-size:14px}
+#billingTrackingListPage .btl-hero h1{margin:0 0 7px;font-size:28px;font-weight:900;line-height:1.2}
+#billingTrackingListPage .btl-hero span{font-size:14px;opacity:.85}
+#billingTrackingListPage .btl-btn{min-height:40px;border:1px solid #cadcf1;border-radius:9px;padding:8px 14px;background:#fff;color:#1458d6;font:700 14px Sarabun,Arial,sans-serif;cursor:pointer}
+#billingTrackingListPage .btl-back{flex:none}
+#billingTrackingListPage .btl-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+#billingTrackingListPage .btl-summary>div,#billingTrackingListPage .btl-card{border:1px solid #dce7f2;border-radius:16px;background:#fff;box-shadow:0 7px 22px rgba(12,57,98,.065)}
+#billingTrackingListPage .btl-summary>div{padding:17px 20px}
+#billingTrackingListPage .btl-summary span,#billingTrackingListPage .btl-summary small{display:block;color:#60758b;font-size:13px}
+#billingTrackingListPage .btl-summary strong{display:block;margin:4px 0;color:#1458d6;font-size:27px;font-weight:900;font-variant-numeric:tabular-nums}
+#billingTrackingListPage .btl-card{padding:20px}
+#billingTrackingListPage .btl-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+#billingTrackingListPage .btl-card-head h2{margin:0;font-size:19px;font-weight:900}
+#billingTrackingListPage .btl-card-head span{border-radius:8px;background:#eaf2ff;padding:5px 9px;color:#315b83;font-size:13px;font-weight:700}
+#billingTrackingListPage .btl-tablewrap{max-width:100%;overflow-x:auto;border:1px solid #dce7f2;border-radius:10px}
+#billingTrackingListPage table{width:100%;min-width:850px;border-collapse:collapse;white-space:nowrap;font-size:14px}
+#billingTrackingListPage th,#billingTrackingListPage td{padding:12px;border-bottom:1px solid #e9eff6;text-align:left}
+#billingTrackingListPage th{background:#eaf2ff;color:#315b83;font-size:13px;font-weight:900}
+#billingTrackingListPage tbody tr:hover{background:#f7faff}
+#billingTrackingListPage td small{display:block;color:#71869c}
+#billingTrackingListPage .btl-num{text-align:right;font-variant-numeric:tabular-nums}
+#billingTrackingListPage .btl-link{border:0;border-radius:7px;background:#eaf2ff;padding:6px 9px;color:#1458d6;font:800 13px Sarabun,Arial,sans-serif;cursor:pointer}
+#billingTrackingListPage .btl-empty{text-align:center;color:#60758b}
+#billingTrackingListPage .btl-overlay{position:fixed;z-index:10000;inset:0;display:grid;place-items:center;overflow:auto;background:rgba(5,20,40,.55);padding:20px}
+#billingTrackingListPage .btl-dialog{width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:16px;background:#fff;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#billingTrackingListPage .btl-dialog-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#billingTrackingListPage .btl-dialog-head h2{margin:0;color:#163b65;font-size:22px;font-weight:900}
+#billingTrackingListPage .btl-dialog-head button{border:0;background:none;color:#315b83;font-size:28px;cursor:pointer}
+#billingTrackingListPage .btl-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+#billingTrackingListPage .btl-detail-grid>div{border:1px solid #e1eaf4;border-radius:9px;padding:10px 12px}
+#billingTrackingListPage .btl-detail-grid span{display:block;color:#60758b;font-size:12px}
+#billingTrackingListPage .btl-detail-grid strong{display:block;margin-top:3px;overflow-wrap:anywhere}
+#billingTrackingListPage .btl-dialog h3{font-size:16px;font-weight:800}
+#billingTrackingListPage .btl-dialog li{margin:4px 0}
+#billingTrackingListPage :is(button,.btl-tablewrap):focus-visible{outline:3px solid #2f7df3;outline-offset:2px}
+@media(max-width:700px){#billingTrackingListPage{padding:12px}#billingTrackingListPage .btl-hero{display:block;padding:20px}#billingTrackingListPage .btl-hero h1{font-size:24px}#billingTrackingListPage .btl-back{margin-top:15px}#billingTrackingListPage .btl-summary{grid-template-columns:1fr}#billingTrackingListPage .btl-detail-grid{grid-template-columns:1fr}}
