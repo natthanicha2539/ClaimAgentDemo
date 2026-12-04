@@ -1026,7 +1026,7 @@
     @media (max-width:768px) { #claimEntryPage .organ-picker-head { flex-direction:column; } #claimEntryPage .organ-picker-grid { grid-template-columns:repeat(2,minmax(0,1fr)); padding:0; gap:12px; } #claimEntryPage .organ-picker-card { min-height:108px; } }
 
     /* Prevent accidental file download/link overlays in prototype */
-    a[download], button[download], .download, .download-file, [aria-label="Download file"], [title="Download file"] { display:none !important; pointer-events:none !important; }
+    :is(a[download], button[download], .download, .download-file, [aria-label="Download file"], [title="Download file"]):not(#claimFormsPage .ca-forms-file-link) { display:none !important; pointer-events:none !important; }
     a[href="#"], a[href=""] { pointer-events:none; cursor:default; }
     .tt-link { border:0; background:transparent; padding:0; color:#0075bd; text-decoration:underline; font:inherit; font-weight:700; cursor:pointer; }
 
@@ -9015,6 +9015,7 @@ body > .min-h-screen > main,
 <link rel="stylesheet" href="css/menu-consider-death-account-management.css?v=331">
 <link rel="stylesheet" href="css/menu-consider-death-status.css?v=577">
 <link rel="stylesheet" href="css/menu-consider-death-beneficiary-compact.css?v=568">
+<link rel="stylesheet" href="css/menu-billing-fund-validation.css?v=756">
 <!-- VERIFIED: Hospital Step1=Document Check, Step3=Scan Documents; isolated renderers -->
 </head>
 
@@ -9036,6 +9037,20 @@ body > .min-h-screen > main,
           <span class="material-icons-round">home</span>
           <span class="hidden lg:inline">หน้าแรก</span>
         </button>
+
+        <div id="dashboardMenuGroup" class="space-y-1">
+          <button id="menuDashboard" type="button" aria-expanded="false" aria-controls="dashboardSubmenu" class="flex h-12 w-full items-center justify-between rounded-xl px-3 text-left text-xl font-semibold text-white/85 transition hover:bg-white/10">
+            <span class="flex items-center gap-3"><span class="material-icons-round">dashboard</span><span class="hidden lg:inline">Dashboard</span></span>
+            <span id="dashboardSubmenuArrow" class="material-icons-round hidden lg:inline">expand_more</span>
+          </button>
+          <div id="dashboardSubmenu" class="hidden space-y-1 rounded-xl bg-brand-900/25 p-1 lg:ml-3">
+            <button id="submenuClaimDashboard" type="button" hidden aria-hidden="true" class="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-lg font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"><svg class="ca-moved-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h4l3-7 4 4 3-6 4 2"/><path d="M3 21h18"/></svg><span class="cad-submenu-label hidden lg:inline">ติดตามการแจ้งเคลม</span></button>
+            <button id="submenuAgentDashboard" type="button" hidden aria-hidden="true" class="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-lg font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"><svg class="ca-moved-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/><path d="M3 21h18"/></svg><span class="hidden lg:inline">ภาพรวมสาขา</span></button>
+            <button id="submenuBillingTrackingDashboard" type="button" class="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-lg font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"><span class="material-icons-round !text-xl">receipt_long</span><span class="hidden lg:inline">ติดตามการวางบิล</span></button>
+            <button id="submenuClaimTrackingDashboard" type="button" hidden aria-hidden="true" class="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-lg font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"><span class="material-icons-round !text-xl">assignment</span><span class="hidden lg:inline">ติดตามเคลม</span></button>
+            <button id="submenuTransferMonitoring" type="button" class="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-lg font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"><span class="material-icons-round !text-xl">account_balance_wallet</span><span class="hidden lg:inline">โอนเงินเคลมลูกค้า</span></button>
+          </div>
+        </div>
 
 
         <div class="space-y-1">
@@ -9090,6 +9105,8 @@ body > .min-h-screen > main,
             <button id="submenuEditTransfer" type="button" class="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-lg font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"><span class="material-icons-round !text-xl">edit_note</span><span class="hidden lg:inline">แก้ไขการโอนเงิน</span></button>
             <button id="submenuBankInquiry" type="button" class="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-lg font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"><span class="material-icons-round !text-xl">account_balance</span><span class="hidden lg:inline">สอบถามธนาคาร</span></button>
             <button id="submenuTransferSettings" type="button" class="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-lg font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"><span class="material-icons-round !text-xl">settings</span><span class="hidden lg:inline">ตั้งค่าการโอนเงิน</span></button>
+            <button id="submenuExcessRecord" type="button" class="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-lg font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"><svg class="ca-moved-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4"/><path d="M8 13h8M8 17h5"/></svg><span class="hidden lg:inline">บันทึกส่วนเกิน</span></button>
+            <button id="submenuExcessApproval" type="button" class="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-lg font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"><span class="material-icons-round !text-xl">approval</span><span class="hidden lg:inline">อนุมัติส่วนเกิน</span></button>
           </div>
         </div>
 
@@ -9120,6 +9137,7 @@ body > .min-h-screen > main,
               <span class="material-icons-round !text-xl">search</span>
               <span class="hidden lg:inline">ค้นหาเคลม</span>
             </button>
+            <button id="submenuClaimCancellation" type="button" class="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-lg font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"><span class="material-icons-round !text-xl">cancel</span><span class="hidden lg:inline">ยกเลิกเคลม / เคส</span></button>
           </div>
         </div>
 
@@ -9172,6 +9190,11 @@ body > .min-h-screen > main,
             </button>
           </div>
         </div>
+
+        <button id="menuFormDownloads" type="button" aria-label="ดาวน์โหลดแบบฟอร์ม" class="flex h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-xl font-semibold text-white/85 transition hover:bg-white/10">
+          <span class="material-icons-round" aria-hidden="true">file_download</span>
+          <span class="hidden lg:inline">ดาวน์โหลดแบบฟอร์ม</span>
+        </button>
 
         <!-- Fund menu placeholder section -->
         <div id="fundMenuSection" class="dev-menu-section fund-menu-section">
@@ -9308,6 +9331,12 @@ body > .min-h-screen > main,
           </div>
         </div>
       </header>
+
+      <section id="fundPreviewMovedPage" class="page hidden" aria-label="หน้า Demo ติดตามและส่วนเกิน">
+        <iframe id="fundPreviewMovedFrame" title="หน้า Demo ติดตามและส่วนเกิน" loading="eager"></iframe>
+      </section>
+      <section id="billingTrackingListPage" class="page hidden" aria-label="รายการติดตามการวางบิล"></section>
+      <section id="claimFormsPage" class="page hidden ca-forms-page" aria-labelledby="caFormsTitle"></section>
 
       <section id="homeAnnouncementsPage" class="page hidden ca-home" aria-labelledby="caHomeTitle"></section>
       <section id="homeAnnouncementHistoryPage" class="page hidden ca-home ca-history-page" aria-labelledby="caHistoryTitle"></section>
@@ -9799,6 +9828,15 @@ body > .min-h-screen > main,
         </section>
 
         <section id="claimSelectedDetail" class="mt-3 hidden w-full overflow-hidden rounded-xl border border-slate-200 bg-white p-3 shadow-card"></section>
+      </section>
+
+      <!-- งานเคลม > ยกเลิกเคลม / เคส: isolated cancellation prototype -->
+      <section id="claimCancellationPage" class="page hidden" aria-label="ยกเลิกเคลม / เคส">
+        <div class="cca-hero"><div><h2>ยกเลิกเคลม / เคส</h2><p>ค้นหารายการที่ต้องการ ตรวจสอบข้อมูล แล้วกดยกเลิก</p></div></div>
+        <div id="ccaAlert" class="cca-alert" role="alert" hidden></div>
+        <section class="cca-card cca-search-card"><form id="ccaSearchForm"><div id="ccaFilters" class="cca-filters"></div></form><div id="ccaDemoExamples" class="cca-demo-examples" aria-label="ตัวอย่าง Demo"></div></section>
+        <section id="ccaResultsCard" class="cca-card cca-results-card" hidden><div class="cca-card-head"><h3>ผลการค้นหา</h3><span id="ccaCount" class="cca-badge"></span></div><div id="ccaResults"></div></section>
+        <details id="ccaDev" class="cca-card" hidden><summary>Developer Simulation · ผลธนาคารและการระงับคำสั่งโอน</summary><p>ใช้จำลองเหตุการณ์หลังรับคำขอใน Demo เท่านั้น</p><button id="ccaAuthToggle" type="button" class="cca-btn" data-dev="auth-toggle" aria-pressed="true">สิทธิ์ยกเลิก Demo: อนุญาต</button><div id="ccaDevQueue"></div><div class="cca-dev-col"><h3>Notification ภายใน Demo</h3><div id="ccaNotifications"></div></div><div class="cca-dev-col"><h3>งานติดตาม</h3><div id="ccaTasks"></div></div></details>
       </section>
 
       <!-- Screen 3.25: ค้นหารายการแจ้งเคลม -->
@@ -10567,6 +10605,14 @@ body > .min-h-screen > main,
                     <option value="11392 - กัญญารัตน์ วงศ์สวัสดิ์">11392 - กัญญารัตน์ วงศ์สวัสดิ์</option>
                   </select>
                 </label>
+                <label class="block billing-search-field billing-search-documents">
+                  <span class="mb-1 block text-sm font-extrabold text-slate-500">เอกสาร</span>
+                  <select id="billingDocumentsFilter" onchange="renderBillingClaimTable()" class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 font-semibold outline-none focus:border-brand-500 focus:ring-3 focus:ring-brand-100">
+                    <option value="all">ทั้งหมด</option>
+                    <option value="missing">ไม่มีเอกสาร</option>
+                    <option value="present">มีเอกสาร</option>
+                  </select>
+                </label>
                 <div class="block billing-search-field billing-search-by">
                   <span class="mb-1 block text-sm font-extrabold text-slate-500">ค้นหาจาก</span>
                   <div class="billing-filter-group billing-search-by-group" role="group" aria-label="ค้นหาจาก">
@@ -10637,12 +10683,12 @@ body > .min-h-screen > main,
                   <thead id="billingClaimThead" class="bg-brand-600 text-white">
                     <tr>
                       <th class="px-3 py-2.5 text-center font-extrabold"><span class="inline-flex items-center justify-center gap-2"><input id="billingSelectAll" type="checkbox" onchange="toggleBillingSelectAll(this.checked)" class="h-5 w-5 rounded border-white/70" title="เลือกทั้งหมด" aria-label="เลือกทั้งหมด" /><span>เลือกรายการ</span></span></th>
-                      <th class="px-3 py-2.5 text-center font-extrabold">วันที่แจ้งเคลม</th>
                       <th class="px-3 py-2.5 text-center font-extrabold">วันที่อนุมัติเคลม</th>
                       <th class="px-3 py-2.5 text-left font-extrabold">เลขที่ Case</th>
                       <th class="px-3 py-2.5 text-left font-extrabold">ผู้อนุมัติ</th>
                       <th class="px-3 py-2.5 text-right font-extrabold">จำนวนเงินตั้งเบิก</th>
-                      <th class="px-3 py-2.5 text-left font-extrabold">ชื่อบริษัทประกัน</th>
+                      <th class="px-3 py-2.5 text-left font-extrabold">ชื่อย่อบริษัทประกัน</th>
+                      <th class="px-3 py-2.5 text-center font-extrabold">เอกสาร</th>
                       <th class="px-3 py-2.5 text-center font-extrabold">ดำเนินการ</th>
                     </tr>
                   </thead>
@@ -12368,6 +12414,9 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
         </section>
       </div>
 
+      <section id="transferMonitoringPage" class="page hidden" aria-label="โอนเงินเคลมลูกค้า" style="padding:0;background:#f3f8ff;min-height:calc(100vh - 64px)">
+        <iframe id="transferMonitoringFrame" title="โอนเงินเคลมลูกค้า" loading="lazy" style="display:block;width:100%;height:1600px;border:0;background:#f3f8ff"></iframe>
+      </section>
       <section id="fundReserveDashboardPage" class="page hidden frd-page" aria-labelledby="frdTitle">
         <header class="frd-heading">
           <div>
@@ -20984,6 +21033,17 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
       ]
     };
 
+    // ข้อมูลตรวจสอบของรายการตัวอย่าง; Project นี้ยังไม่มี API โอนเงินหรือกรมธรรม์จริง
+    billingClaimData.customer.forEach(row => {
+      row.fundCheck = {
+        claimStatus: "อนุมัติ", transferStatus: "โอนสำเร็จ",
+        approvedAmount: row.amount, transferAmount: row.amount,
+        paAppStatus: row.product === "PA" ? "อนุมัติกรมธรรม์" : "",
+        refundStatus: "", attachments: row.id === "BLC003" ? [] : ["เอกสารประกอบเคลมตัวอย่าง"], insuranceStatus: "อนุมัติ",
+        billedAmount: 0, inFlightAmount: 0
+      };
+    });
+
     let currentBillingClaimType = "customer";
     let currentFundBillingClaimType = "";
     let currentBillingSearchBy = "claimNo";
@@ -20994,7 +21054,16 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
     }
 
     function getBillingInsurerShort(row) {
-      return String(row?.insurerShort || row?.insurer || "-").trim() || "-";
+      return String(row?.insurerShort || "-").trim() || "-";
+    }
+
+    function hasBillingDocuments(row) {
+      return Array.isArray(row?.fundCheck?.attachments) && row.fundCheck.attachments.length > 0;
+    }
+
+    function billingDocumentsBadge(row) {
+      const hasDocuments = hasBillingDocuments(row);
+      return `<span class="billing-document-badge ${hasDocuments ? "has-documents" : "missing-documents"}"><span class="material-icons-round" aria-hidden="true">${hasDocuments ? "description" : "report_problem"}</span>${hasDocuments ? "มีเอกสาร" : "ไม่มีเอกสาร"}</span>`;
     }
 
     function getBillingFilteredRows() {
@@ -21004,17 +21073,19 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
       const q = (document.getElementById("billingSearchInput")?.value || "").trim().toLowerCase();
       const branch = document.getElementById("billingBranchFilter")?.value || "all";
       const officer = document.getElementById("billingOfficerFilter")?.value || "all";
+      const documents = document.getElementById("billingDocumentsFilter")?.value || "all";
       if (!currentFundBillingClaimType) return [];
       const dateValue = row => {
         const [day, month, year] = String(row.approvedBillingDate || row.date || "").split("/").map(Number);
-        return (year * 10000) + (month * 100) + day;
+        return year && month && day ? (year * 10000) + (month * 100) + day : Number.POSITIVE_INFINITY;
       };
       return rows.filter(r => {
         const matchQuery = !q || String(r[currentBillingSearchBy] || "").toLowerCase().includes(q);
         const matchBranch = branch === "all" || r.branch === branch;
         const matchOfficer = officer === "all" || r.officer === officer;
-        return matchQuery && matchBranch && matchOfficer;
-      }).sort((a, b) => dateValue(a) - dateValue(b) || String(a.id).localeCompare(String(b.id), "th"));
+        const matchDocuments = documents === "all" || (documents === "present") === hasBillingDocuments(r);
+        return matchQuery && matchBranch && matchOfficer && matchDocuments;
+      }).sort((a, b) => Number(hasBillingDocuments(a)) - Number(hasBillingDocuments(b)) || dateValue(a) - dateValue(b) || String(a.id).localeCompare(String(b.id), "th"));
     }
 
     function updateBillingClaimTypeButtons() {
@@ -21087,7 +21158,42 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
       }
     }
 
+    let billingValidatedSelection = null;
+    function billingSelectedRowsForFund() {
+      const rows = currentFundBillingClaimType === "hospital" ? hospitalBillingRows : (billingClaimData.customer || []);
+      return rows.filter(row => billingSelectedIds.has(row.id));
+    }
+
     function confirmBillingSelectedClaims() {
+      const selectedRows = billingSelectedRowsForFund();
+      if (!selectedRows.length) return;
+      const validation = window.ClaimAgentFundBillingValidation;
+      if (!validation) return;
+      billingValidatedSelection = null;
+      showBillingFundValidation(validation.group(selectedRows, currentFundBillingClaimType));
+    }
+
+    function showBillingFundValidation(result) {
+      const validation = window.ClaimAgentFundBillingValidation;
+      validation.show(result, () => {
+        const latestRows = billingSelectedRowsForFund();
+        const latest = validation.group(latestRows, currentFundBillingClaimType);
+        if (validation.signature(latest) !== validation.signature(result)) {
+          billingValidatedSelection = null;
+          showBillingFundValidation(latest);
+          return;
+        }
+        const passedIds = new Set(latest.filter(item => item.passed).map(item => item.id));
+        if (!passedIds.size) return;
+        billingSelectedIds.clear();
+        passedIds.forEach(id => billingSelectedIds.add(id));
+        billingValidatedSelection = {type:currentFundBillingClaimType,signature:validation.signature(validation.group(billingSelectedRowsForFund(), currentFundBillingClaimType))};
+        validation.close();
+        openBillingFundConfirmModal();
+      });
+    }
+
+    function openBillingFundConfirmModal() {
       const isHospital = currentFundBillingClaimType === "hospital";
       const rows = isHospital ? hospitalBillingRows : (billingClaimData.customer || []);
       const selectedRows = rows.filter(r => billingSelectedIds.has(r.id));
@@ -21121,12 +21227,21 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
     function closeBillingCustomerConfirmModal() {
       document.getElementById("billingCustomerConfirmModal")?.classList.add("hidden");
       document.body.classList.remove("billing-modal-open");
+      billingValidatedSelection = null;
     }
 
     function submitBillingFundClaims() {
       const isHospital = currentFundBillingClaimType === "hospital";
       const rows = isHospital ? hospitalBillingRows : (billingClaimData.customer || []);
       const selectedRows = rows.filter(r => billingSelectedIds.has(r.id));
+      const validation = window.ClaimAgentFundBillingValidation;
+      const latest = validation?.group(selectedRows, currentFundBillingClaimType) || [];
+      if (!billingValidatedSelection || billingValidatedSelection.type !== currentFundBillingClaimType ||
+          billingValidatedSelection.signature !== validation.signature(latest) || latest.some(item => !item.passed)) {
+        closeBillingCustomerConfirmModal();
+        if (selectedRows.length) confirmBillingSelectedClaims();
+        return;
+      }
       if (!selectedRows.length) {
         closeBillingCustomerConfirmModal();
         return;
@@ -21134,6 +21249,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
       const total = selectedRows.reduce((sum, row) => sum + Number(row.amount || 0), 0);
       selectedRows.forEach(row => {
         row.status = "วางบิลแล้ว";
+        row.fundCheck.billedAmount = Number(row.fundCheck.billedAmount || 0) + Number(row.amount || 0);
       });
       const count = selectedRows.length;
       const claimTypeLabel = isHospital ? "เคลมโรงพยาบาล" : "เคลมลูกค้า";
@@ -21196,17 +21312,18 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
             <th class="px-3 py-2.5 text-left font-extrabold">ชื่อสถานพยาบาล</th>
             <th class="px-3 py-2.5 text-left font-extrabold">ผู้อนุมัติ</th>
             <th class="px-3 py-2.5 text-right font-extrabold">จำนวนเงินตั้งเบิก</th>
-            <th class="px-3 py-2.5 text-left font-extrabold">ชื่อบริษัทประกัน</th>
+            <th class="px-3 py-2.5 text-left font-extrabold">ชื่อย่อบริษัทประกัน</th>
+            <th class="px-3 py-2.5 text-center font-extrabold">เอกสาร</th>
             <th class="px-3 py-2.5 text-center font-extrabold">ดำเนินการ</th>
           </tr>` : `
           <tr>
             <th class="px-3 py-2.5 text-center font-extrabold"><span class="inline-flex items-center justify-center gap-2"><input id="billingSelectAll" type="checkbox" onchange="toggleBillingSelectAll(this.checked)" class="h-5 w-5 rounded border-white/70" title="เลือกทั้งหมด" aria-label="เลือกทั้งหมด" /><span>เลือกรายการ</span></span></th>
-            <th class="px-3 py-2.5 text-center font-extrabold">วันที่แจ้งเคลม</th>
             <th class="px-3 py-2.5 text-center font-extrabold">วันที่อนุมัติเคลม</th>
             <th class="px-3 py-2.5 text-left font-extrabold">เลขที่ Case</th>
             <th class="px-3 py-2.5 text-left font-extrabold">ผู้อนุมัติ</th>
             <th class="px-3 py-2.5 text-right font-extrabold">จำนวนเงินตั้งเบิก</th>
-            <th class="px-3 py-2.5 text-left font-extrabold">ชื่อบริษัทประกัน</th>
+            <th class="px-3 py-2.5 text-left font-extrabold">ชื่อย่อบริษัทประกัน</th>
+            <th class="px-3 py-2.5 text-center font-extrabold">เอกสาร</th>
             <th class="px-3 py-2.5 text-center font-extrabold">ดำเนินการ</th>
           </tr>`;
       }
@@ -21217,7 +21334,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
           ? "ไม่พบรายการรอตั้งเบิกตามเงื่อนไขที่ค้นหา"
           : "ไม่พบรายการรอวางบิลตามเงื่อนไขที่ค้นหา";
         tbody.innerHTML = filtered.length ? (isHospital ? filtered.map(r => `
-          <tr class="bg-white hover:bg-brand-50/60 transition">
+          <tr class="${hasBillingDocuments(r) ? "bg-white" : "billing-row-no-documents"} hover:bg-brand-50/60 transition">
             <td class="px-3 py-2.5 text-center"><input type="checkbox" class="h-5 w-5 rounded" ${billingSelectedIds.has(r.id) ? "checked" : ""} onchange="toggleBillingRow('${r.id}', this.checked)" aria-label="เลือกตั้งเบิก ${r.caseNo || r.claimNo}" /></td>
             <td class="px-3 py-2.5 text-center font-bold text-slate-600">${r.approvedBillingDate || r.sentDate}</td>
             <td class="px-3 py-2.5 font-extrabold text-brand-700">${r.caseNo}</td>
@@ -21225,18 +21342,19 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
             <td class="px-3 py-2.5 font-bold text-slate-700">${r.officer || "-"}</td>
             <td class="px-3 py-2.5 text-right font-extrabold text-slate-800">${moneyFormat(r.amount)}</td>
             <td class="px-3 py-2.5 font-extrabold text-slate-700">${getBillingInsurerShort(r)}</td>
+            <td class="px-3 py-2.5 text-center">${billingDocumentsBadge(r)}</td>
             <td class="px-3 py-2.5 text-center"><button type="button" onclick="openHospitalBillingReview('${r.id}')" class="mx-auto grid h-9 w-9 place-items-center rounded-full bg-brand-100 text-brand-700 shadow-sm transition hover:bg-brand-600 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600" title="ดูรายละเอียด" aria-label="ดูรายละเอียด ${r.caseNo}"><span class="material-icons-round !text-lg">visibility</span></button></td>
           </tr>`).join("") : filtered.map(r => `
-          <tr class="bg-white hover:bg-brand-50/60 transition">
+          <tr class="${hasBillingDocuments(r) ? "bg-white" : "billing-row-no-documents"} hover:bg-brand-50/60 transition">
             <td class="px-3 py-2.5 text-center"><input type="checkbox" class="h-5 w-5 rounded" ${billingSelectedIds.has(r.id) ? "checked" : ""} onchange="toggleBillingRow('${r.id}', this.checked)" aria-label="เลือกตั้งเบิก ${r.caseNo || r.claimNo}" /></td>
-            <td class="px-3 py-2.5 text-center font-bold text-slate-600">${r.notifiedDate || r.admitDate || "-"}</td>
             <td class="px-3 py-2.5 text-center font-bold text-slate-600">${r.date}</td>
             <td class="px-3 py-2.5 font-extrabold text-brand-700">${r.caseNo || r.claimNo}</td>
             <td class="px-3 py-2.5 font-bold text-slate-800">${r.officer}</td>
             <td class="px-3 py-2.5 text-right font-extrabold text-slate-800">${moneyFormat(r.amount)}</td>
             <td class="px-3 py-2.5 font-extrabold text-slate-700">${getBillingInsurerShort(r)}</td>
+            <td class="px-3 py-2.5 text-center">${billingDocumentsBadge(r)}</td>
             <td class="px-3 py-2.5 text-center"><button type="button" class="mx-auto grid h-8 w-8 place-items-center rounded-full bg-brand-100 text-brand-700 shadow-sm hover:bg-brand-600 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600" title="ดูรายละเอียด" aria-label="ดูรายละเอียด ${r.caseNo || r.claimNo}"><span class="material-icons-round !text-lg">visibility</span></button></td>
-          </tr>`).join("")) : `<tr><td colspan="8" class="px-4 py-8 text-center font-bold text-slate-400">${emptyMessage}</td></tr>`;
+          </tr>`).join("")) : `<tr><td colspan="${isHospital ? 9 : 8}" class="px-4 py-8 text-center font-bold text-slate-400">${emptyMessage}</td></tr>`;
       }
       const amount = filtered.reduce((sum, r) => sum + Number(r.amount || 0), 0);
       const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
@@ -21245,8 +21363,8 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
       const footerText = !currentFundBillingClaimType
         ? "กรุณาเลือกประเภทการเคลมก่อนแสดงข้อมูล"
         : isHospital
-          ? `แสดง ${filtered.length} รายการ`
-          : `แสดง ${filtered.length} จาก ${rows.filter(r => r.status === "รอวางบิล").length} รายการ`;
+          ? `แสดง ${filtered.length} รายการ · ไม่มีเอกสารก่อน แล้วเรียงวันที่อนุมัติเคลมจากเก่าไปใหม่`
+          : `แสดง ${filtered.length} จาก ${rows.filter(r => r.status === "รอวางบิล").length} รายการ · ไม่มีเอกสารก่อน แล้วเรียงวันที่อนุมัติเคลมจากเก่าไปใหม่`;
       setText("billingTableFooter", footerText);
       if (isCustomer || isHospital) updateBillingSelectedSummary();
     }
@@ -21271,6 +21389,16 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
     hospitalBillingRows.forEach(row => {
       if (!row.caseNo && /^CL(?:PA)?\d+/.test(row.claimNo || "")) {
         row.caseNo = row.claimNo.replace(/^CL/, "CC");
+      }
+      // ค่าตั้งต้นเฉพาะ Case ตัวอย่างที่มีข้อมูลพร้อมทดสอบการตั้งเบิก
+      if (["HB001", "HB002", "HB003", "HB004"].includes(row.id)) {
+        row.fundCheck = {
+          claimStatus: "อนุมัติ", transferStatus: "โอนสำเร็จ",
+          approvedAmount: row.amount, transferAmount: row.amount,
+          paAppStatus: row.product === "PA" ? "อนุมัติกรมธรรม์" : "",
+          refundStatus: "", attachments: [], insuranceStatus: "อนุมัติ",
+          billedAmount: 0, inFlightAmount: 0
+        };
       }
     });
 
@@ -21534,7 +21662,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
           content.innerHTML = billingCustomerOriginalHtml || content.innerHTML;
           document.getElementById("billingClaimPage")?.classList.remove("is-fund-hospital");
           document.getElementById("billingSelectedSummarySection")?.classList.add("hidden");
-          ["billingSearchInput", "billingBranchFilter", "billingOfficerFilter"].forEach(id => {
+          ["billingSearchInput", "billingBranchFilter", "billingOfficerFilter", "billingDocumentsFilter"].forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
             el.value = id === "billingSearchInput" ? "" : "all";
@@ -22563,6 +22691,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll('[download], [title="Download file"], [aria-label="Download file"]').forEach(el => {
+        if (el.matches('#claimFormsPage .ca-forms-file-link')) return;
         el.removeAttribute('download');
         if ((el.getAttribute('title') || '').toLowerCase().includes('download')) el.removeAttribute('title');
         if ((el.getAttribute('aria-label') || '').toLowerCase().includes('download')) el.removeAttribute('aria-label');
@@ -22576,13 +22705,9 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
 
 
 <style id="remove-download-tooltip-style">
-  [download],
-  [title*="Download" i],
-  [aria-label*="Download" i],
-  [data-tooltip*="Download" i],
-  [data-title*="Download" i],
-  [class*="download" i],
-  [id*="download" i] {
+  :is([download], [title*="Download" i], [aria-label*="Download" i],
+      [data-tooltip*="Download" i], [data-title*="Download" i],
+      [class*="download" i], [id*="download" i]):not(#menuFormDownloads):not(#claimFormsPage):not(#claimFormsPage .ca-forms-file-link) {
     display: none !important;
     pointer-events: none !important;
   }
@@ -22753,8 +22878,11 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
 </style>
 <script id="remove-download-tooltip-script">
 (function () {
+  function isApprovedFormDownload(el) {
+    return !!(el && el.matches && el.matches('#menuFormDownloads, #claimFormsPage .ca-forms-file-link'));
+  }
   function isDownloadLike(el) {
-    if (!el || el.nodeType !== 1 || isLayoutRoot(el)) return false;
+    if (!el || el.nodeType !== 1 || isLayoutRoot(el) || isApprovedFormDownload(el)) return false;
     const text = [
       el.getAttribute('title'),
       el.getAttribute('aria-label'),
@@ -22769,7 +22897,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
     return !el || ['HTML', 'BODY', 'HEAD', 'MAIN', 'ASIDE', 'SECTION', 'SCRIPT', 'STYLE', 'META', 'LINK'].includes(el.tagName);
   }
   function cleanElement(el) {
-    if (!el || el.nodeType !== 1 || isLayoutRoot(el)) return;
+    if (!el || el.nodeType !== 1 || isLayoutRoot(el) || isApprovedFormDownload(el)) return;
     el.removeAttribute('download');
     ['title', 'aria-label', 'data-tooltip', 'data-title'].forEach(attr => {
       const value = el.getAttribute(attr) || '';
@@ -23054,20 +23182,12 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
 <!-- HARD REMOVE: hide/remove every accidental "Download file" control inside the prototype -->
 <style id="no-file-save-control-style">
   /* ตัดปุ่ม/ลิงก์ Download file ทุกกรณี */
-  [download],
-  a[download],
-  button[download],
-  [title*="Download" i],
-  [aria-label*="Download" i],
-  [data-tooltip*="Download" i],
-  [data-title*="Download" i],
-  [data-testid*="download" i],
-  [class*="download" i],
-  [id*="download" i],
-  [title*="ดาวน์โหลด"],
-  [aria-label*="ดาวน์โหลด"],
-  [data-tooltip*="ดาวน์โหลด"],
-  [data-title*="ดาวน์โหลด"] {
+  :is([download], a[download], button[download], [title*="Download" i],
+      [aria-label*="Download" i], [data-tooltip*="Download" i],
+      [data-title*="Download" i], [data-testid*="download" i],
+      [class*="download" i], [id*="download" i],
+      [title*="ดาวน์โหลด"], [aria-label*="ดาวน์โหลด"],
+      [data-tooltip*="ดาวน์โหลด"], [data-title*="ดาวน์โหลด"]):not(#menuFormDownloads):not(#claimFormsPage):not(#claimFormsPage .ca-forms-file-link) {
     display: none !important;
     visibility: hidden !important;
     opacity: 0 !important;
@@ -23250,6 +23370,9 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
 (function () {
   const WORDS = ['download', 'download file', 'ดาวน์โหลด', 'ดาวน์โหลดไฟล์'];
   const ATTRS = ['download', 'title', 'aria-label', 'data-tooltip', 'data-title', 'data-testid', 'id', 'class'];
+  function isApprovedFormDownload(el) {
+    return !!(el && el.matches && el.matches('#menuFormDownloads, #claimFormsPage .ca-forms-file-link'));
+  }
 
   function isLayoutRoot(el) {
     return !el || ['HTML', 'BODY', 'HEAD', 'MAIN', 'ASIDE', 'SECTION', 'SCRIPT', 'STYLE', 'META', 'LINK'].includes(el.tagName);
@@ -23261,7 +23384,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
   }
 
   function isDownloadControl(el) {
-    if (!el || el.nodeType !== 1 || isLayoutRoot(el)) return false;
+    if (!el || el.nodeType !== 1 || isLayoutRoot(el) || isApprovedFormDownload(el)) return false;
     const text = textOf(el).toLowerCase();
     return el.hasAttribute('download') || WORDS.some(word => text.includes(word.toLowerCase()));
   }
@@ -23280,7 +23403,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
   }
 
   function removeDownloadControl(el) {
-    if (!el || el.nodeType !== 1 || isLayoutRoot(el)) return;
+    if (!el || el.nodeType !== 1 || isLayoutRoot(el) || isApprovedFormDownload(el)) return;
 
     disableBadLink(el);
 
@@ -35261,6 +35384,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
 
 <!-- วางบิลเคลม > เคลมโรงพยาบาล > ตรวจสอบรายการวางบิล: แยกไปที่ js/menu-billing-hospital-review.js -->
 <script src="js/menu-billing-hospital-review.js?v=530"></script>
+<script src="js/menu-billing-fund-validation.js?v=756"></script>
 
 <style id="billing-review-emergency-layout-fix">
   /* Emergency no-white-screen / no-overflow patch */
@@ -40633,7 +40757,8 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
   }
   #billingClaimPage .billing-search-claim-type{grid-column:span 12}
   #billingClaimPage .billing-search-branch,
-  #billingClaimPage .billing-search-officer{grid-column:span 6}
+  #billingClaimPage .billing-search-officer,
+  #billingClaimPage .billing-search-documents{grid-column:span 4}
   #billingClaimPage .billing-search-by{grid-column:span 5}
   #billingClaimPage .billing-search-query{grid-column:span 5}
   #billingClaimPage .billing-search-button{grid-column:span 2}
@@ -40705,10 +40830,17 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
   #billingClaimPage.is-fund-hospital table{
     min-width:1120px!important;
   }
+  #billingClaimPage .billing-document-badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:800;white-space:nowrap}
+  #billingClaimPage .billing-document-badge .material-icons-round{font-size:16px!important}
+  #billingClaimPage .billing-document-badge.has-documents{background:#e9f7ef;color:#166b43}
+  #billingClaimPage .billing-document-badge.missing-documents{background:#fff1df;color:#995900}
+  #billingClaimPage #billingClaimTbody tr.billing-row-no-documents{background:#fffdf8}
+  #billingClaimPage #billingClaimTbody tr.billing-row-no-documents td:first-child{box-shadow:inset 3px 0 #d48716}
   @media(max-width:1180px){
     #billingClaimPage .billing-search-claim-type{grid-column:span 12}
     #billingClaimPage .billing-search-branch,
-    #billingClaimPage .billing-search-officer{
+    #billingClaimPage .billing-search-officer,
+    #billingClaimPage .billing-search-documents{
       grid-column:span 6;
     }
     #billingClaimPage .billing-search-by{grid-column:span 12}
@@ -54166,8 +54298,8 @@ label > b:only-child,
  * The Version card renders only from these constants.
  */
 window.CLAIM_AGENT_BUILD = Object.freeze({
-  version: "701",
-  updatedAt: "23/11/2026 10:04:45"
+  version: "800",
+  updatedAt: "04/12/2026 10:29:28"
 });
 
 (function renderClaimAgentBuildInfo(){
@@ -63782,6 +63914,7 @@ button[data-hospital-decision-save-v281="true"]:disabled{
 
 <!-- จัดการเงินกองทุน > Dashboard สำรองเงิน -->
 <script src="js/menu-fund-reserve-dashboard.js"></script>
+<script src="js/menu-dashboard-transfer-monitoring.js?v=800"></script>
 
 <!-- จัดการเงินกองทุน > โอนเงิน รพ. / ตั้งค่าการจ่ายเงิน รพ. -->
 <script src="js/mock-data/fund-hospital-payments.mock.js"></script>
@@ -65468,8 +65601,15 @@ button[data-hospital-decision-save-v281="true"]:disabled{
 <script src="js/menu-customer-claim-transactions.js?v=609"></script>
 <script src="js/menu-consider-death-reconsider.js?v=617"></script>
 <script src="js/menu-consider-death-claim-edit.js?v=624"></script>
+<link rel="stylesheet" href="css/menu-fund-preview-moved.css?v=727">
+<script src="js/menu-fund-preview-moved.js?v=759"></script>
+<link rel="stylesheet" href="css/menu-billing-tracking-list.css?v=759">
+<script src="js/menu-billing-tracking-list.js?v=759"></script>
+<link rel="stylesheet" href="css/dashboard-visual-system.css?v=795">
+<link rel="stylesheet" href="css/menu-form-downloads.css?v=738">
+<script src="js/menu-form-downloads.js?v=738"></script>
 <script src="js/menu-consider-death-place.js?v=570"></script>
-<script src="js/data/home-announcements.js?v=650"></script>
+<script src="js/data/home-announcements.js?v=800"></script>
 <script src="js/menu-home-announcements.js?v=468"></script>
 <script src="js/menu-hospital-status-mocks.js?v=505"></script>
 <link rel="stylesheet" href="css/menu-hospital-status-mocks.css?v=506" />
@@ -65489,5 +65629,11 @@ button[data-hospital-decision-save-v281="true"]:disabled{
 <script src="js/menu-system-payment-documents.js?v=701"></script>
 <link rel="stylesheet" href="css/menu-claim-entry-authorized-transfer.css?v=635" />
 <script src="js/menu-claim-entry-authorized-transfer.js?v=641"></script>
+<div id="ccaModal" hidden role="dialog" aria-modal="true" aria-labelledby="ccaModalTitle"><div class="cca-dialog"><div class="cca-dialog-head"><h3 id="ccaModalTitle"></h3><button class="cca-btn" type="button" data-close aria-label="ปิด">ปิด</button></div><div id="ccaModalBody" class="cca-dialog-body"></div></div></div>
+<link rel="stylesheet" href="css/menu-claim-cancellation.css?v=781">
+<link rel="stylesheet" href="css/menu-claim-cancellation-reference.css?v=789">
+<script src="js/mock-data/claim-cancellation.mock.js?v=775"></script>
+<script src="js/claim-cancellation-rules.js?v=775"></script>
+<script src="js/menu-claim-cancellation.js?v=789"></script>
 </body>
 </html>
