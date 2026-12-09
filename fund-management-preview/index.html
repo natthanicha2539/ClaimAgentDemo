@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="th" class="fm-dashboard-viewport-match">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fund Management — ClaimAgent review preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="style.css?v=804">
+  <link rel="stylesheet" href="excess.css?v=769">
+  <link rel="stylesheet" href="fund-billing.css">
+  <link rel="stylesheet" href="../css/dashboard-visual-system.css?v=755">
+  <script>if(new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.classList.add('fm-embedded');</script>
+  <style>html.fm-embedded,html.fm-embedded body{zoom:1}html.fm-embedded .review-shell,html.fm-embedded #fundTrackingPage{min-height:0}html.fm-embedded .review-sidebar{display:none}html.fm-embedded .review-topbar{position:relative}</style>
+</head>
+<body>
+  <div class="review-shell">
+    <aside class="review-sidebar" aria-label="Fund Management navigation">
+      <div class="review-brand"><span class="review-brandmark material-icons-round" aria-hidden="true">verified_user</span><strong class="review-brandname">ClaimAgent</strong></div>
+      <nav aria-label="Main Navigation">
+        <div class="review-nav-section-label">สำหรับการกองทุน</div>
+        <details class="review-fund-disclosure" open>
+          <summary class="review-fund-menu"><span class="material-icons-round" aria-hidden="true">account_balance</span><span>จัดการเงินกองทุน</span><span class="material-icons-round review-fund-chevron" aria-hidden="true">expand_more</span></summary>
+          <div id="fundTrackingMenu" class="fm-nav"></div>
+        </details>
+      </nav>
+      <p class="review-sidebar-note">ข้อมูลทั้งหมดเป็นข้อมูลจำลอง<br>ทดลองเปลี่ยน Role เพื่อดูขอบเขตสิทธิ์<br>บันทึกการเปลี่ยนแปลงไว้ใน Browser</p>
+    </aside>
+    <main>
+      <header class="review-topbar"><div class="review-breadcrumb"><strong>ClaimAgent</strong><span id="pageSubtitle">/ กองทุน / ติดตามการวางบิล</span></div><div class="review-topbar-tools"><label class="review-account-switch"><span class="material-icons-round" aria-hidden="true">switch_account</span><span>บัญชีตัวอย่าง</span><select id="fmDemoAccount" aria-label="สลับบัญชีตัวอย่าง"></select></label><span class="review-preview-badge"><i aria-hidden="true"></i> Prototype · Demo Data</span></div></header>
+      <section id="fundTrackingPage" class="page fm-page fm-unified-view" aria-label="Fund Management"></section>
+    </main>
+  </div>
+  <div id="fmModalRoot"></div>
+  <script src="data.js"></script>
+  <script src="excess-logo.js"></script>
+  <script src="excess-form.js"></script>
+  <script src="excess.js?v=769"></script>
+  <script src="fund-billing-validation.js"></script>
+  <script src="fund-billing.js"></script>
+  <script src="app.js?v=806"></script>
+</body>
+</html>
