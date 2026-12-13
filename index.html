@@ -9987,11 +9987,13 @@ body > .min-h-screen > main,
               <button id="crdTabButtonClaim" type="button" class="crd-tab active" data-crd-tab="claim" onclick="switchClaimRecordDetailTab('claim')" role="tab" aria-selected="true" aria-controls="crdTabClaim" tabindex="0">ข้อมูลการเคลม</button>
               <button id="crdTabButtonHistory" type="button" class="crd-tab" data-crd-tab="history" onclick="switchClaimRecordDetailTab('history')" role="tab" aria-selected="false" aria-controls="crdTabHistory" tabindex="-1">ประวัติการทำรายการ</button>
               <button id="crdTabButtonTransfer" type="button" class="crd-tab" data-crd-tab="transfer" onclick="switchClaimRecordDetailTab('transfer')" role="tab" aria-selected="false" aria-controls="crdTabTransfer" tabindex="-1">ประวัติการโอนเงิน</button>
+              <button id="crdTabButtonTransferDetails" type="button" class="crd-tab" data-crd-tab="transferDetails" onclick="switchClaimRecordDetailTab('transferDetails')" role="tab" aria-selected="false" aria-controls="crdTabTransferDetails" tabindex="-1">รายละเอียดการโอนเงิน</button>
               <button id="crdTabButtonDeduct" type="button" class="crd-tab" data-crd-tab="deduct" onclick="switchClaimRecordDetailTab('deduct')" role="tab" aria-selected="false" aria-controls="crdTabDeduct" tabindex="-1">ประวัติการตัดจ่าย</button>
             </div>
             <div id="crdTabClaim" class="crd-tab-panel" role="tabpanel" aria-labelledby="crdTabButtonClaim"></div>
             <div id="crdTabHistory" class="crd-tab-panel hidden" role="tabpanel" aria-labelledby="crdTabButtonHistory" hidden></div>
             <div id="crdTabTransfer" class="crd-tab-panel hidden" role="tabpanel" aria-labelledby="crdTabButtonTransfer" hidden></div>
+            <div id="crdTabTransferDetails" class="crd-tab-panel hidden" role="tabpanel" aria-labelledby="crdTabButtonTransferDetails" hidden></div>
             <div id="crdTabDeduct" class="crd-tab-panel hidden" role="tabpanel" aria-labelledby="crdTabButtonDeduct" hidden></div>
           </section>
         </div>
@@ -12012,6 +12014,14 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
 
       <!-- Screen 8: ติดตามการโอนเงิน -->
       <section id="transferTrackingPage" class="tt-page page hidden monitor-table-theme tt-redesign">
+        <header class="tt-page-heading">
+          <div class="tt-page-heading-icon" aria-hidden="true"><span class="material-icons-round">account_balance_wallet</span></div>
+          <div class="tt-page-heading-copy">
+            <p class="tt-page-eyebrow">แจ้งเคลม / ติดตามการโอนเงิน</p>
+            <h1>ติดตามการโอนเงิน</h1>
+            <p class="tt-page-intro">ค้นหารายการ ตรวจสอบสถานะ และเปิดรายละเอียดการโอนเงินของเคลมลูกค้าหรือเคลมโรงพยาบาล</p>
+          </div>
+        </header>
         <div class="tt-transfer-type-tabs" role="tablist" aria-label="ประเภทการโอนเงิน">
           <button id="ttCustomerModeBtn" type="button" class="tt-transfer-type-tab active" role="tab" aria-selected="true" onclick="setTransferTrackingType('customer')">
             <span class="material-icons-round" aria-hidden="true">person</span>
@@ -12153,6 +12163,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
             <button id="tdrTabClaim" type="button" class="tdr-tab active" data-tdr-tab="claim" role="tab" aria-selected="true" aria-controls="tdrPanelClaim" tabindex="0">ข้อมูลการเคลม</button>
             <button id="tdrTabActivity" type="button" class="tdr-tab" data-tdr-tab="activity" role="tab" aria-selected="false" aria-controls="tdrPanelActivity" tabindex="-1">ประวัติการทำรายการ</button>
             <button id="tdrTabTransfer" type="button" class="tdr-tab" data-tdr-tab="transfer" role="tab" aria-selected="false" aria-controls="tdrPanelTransfer" tabindex="-1">ประวัติการโอนเงิน</button>
+            <button id="tdrTabTransferDetails" type="button" class="tdr-tab" data-tdr-tab="transferDetails" role="tab" aria-selected="false" aria-controls="tdrPanelTransferDetails" tabindex="-1">รายละเอียดการโอนเงิน</button>
             <button id="tdrTabSettlement" type="button" class="tdr-tab" data-tdr-tab="settlement" role="tab" aria-selected="false" aria-controls="tdrPanelSettlement" tabindex="-1">ประวัติการตัดจ่าย</button>
           </div>
           <div id="tdrPanelClaim" class="tdr-tab-panel" data-tdr-panel="claim" role="tabpanel" aria-labelledby="tdrTabClaim">
@@ -12186,6 +12197,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
           </div>
           <div id="tdrPanelActivity" class="tdr-tab-panel hidden" data-tdr-panel="activity" role="tabpanel" aria-labelledby="tdrTabActivity"></div>
           <div id="tdrPanelTransfer" class="tdr-tab-panel hidden" data-tdr-panel="transfer" role="tabpanel" aria-labelledby="tdrTabTransfer"></div>
+          <div id="tdrPanelTransferDetails" class="tdr-tab-panel hidden" data-tdr-panel="transferDetails" role="tabpanel" aria-labelledby="tdrTabTransferDetails"></div>
           <div id="tdrPanelSettlement" class="tdr-tab-panel hidden" data-tdr-panel="settlement" role="tabpanel" aria-labelledby="tdrTabSettlement"></div>
         </section>
         <dialog id="tdrHcgClaimDialog" class="tdr-hcg-claim-dialog" aria-labelledby="tdrHcgClaimDialogTitle" aria-describedby="tdrHcgClaimDialogDescription">
@@ -14910,7 +14922,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
       renderClaimRecordDetailPage(getClaimRecordPaGroupDetailPayload(rows));
     }
     function switchClaimRecordDetailTab(tab) {
-      const keys=['claim','history','transfer','deduct'];
+      const keys=['claim','history','transfer','transferDetails','deduct'];
       if(!keys.includes(tab))return;
       document.querySelectorAll('#claimRecordPhDetailPage .crd-tab').forEach(btn=>{
         const active=btn.dataset.crdTab===tab;
@@ -20588,7 +20600,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
         policyHolder: row?.product === 'PA' && row?.school ? row.school : (row?.insured || '-'),
         relation: row?.payeeRelation || 'ผู้เอาประกัน',
         contactPhone: '081-234-5678',
-        caseNo: `CC${claimSuffix || '000000000'}`,
+        caseNo: row?.caseNo || row?.claims?.[0]?.caseNo || `CC${claimSuffix || '000000000'}`,
         incidentDate: createdDate,
         admitDate: createdDate,
         dischargeDate: isInpatient ? createdDate : '-',
@@ -20597,7 +20609,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
     }
 
     function openTransferTrackingDetail(index) {
-      const row = getTransferTrackingRows()[index];
+      const row = typeof index === 'number' ? getTransferTrackingRows()[index] : index;
       if (!row) return;
       const mock = buildTransferClaimMockup(row);
 
@@ -54298,8 +54310,8 @@ label > b:only-child,
  * The Version card renders only from these constants.
  */
 window.CLAIM_AGENT_BUILD = Object.freeze({
-  version: "843",
-  updatedAt: "09/12/2026 16:26:10"
+  version: "867",
+  updatedAt: "13/12/2026 22:45:58"
 });
 
 (function renderClaimAgentBuildInfo(){
@@ -63914,7 +63926,7 @@ button[data-hospital-decision-save-v281="true"]:disabled{
 
 <!-- จัดการเงินกองทุน > Dashboard สำรองเงิน -->
 <script src="js/menu-fund-reserve-dashboard.js"></script>
-<script src="js/menu-dashboard-transfer-monitoring.js?v=800"></script>
+<script src="js/menu-dashboard-transfer-monitoring.js?v=865"></script>
 
 <!-- จัดการเงินกองทุน > โอนเงิน รพ. / ตั้งค่าการจ่ายเงิน รพ. -->
 <script src="js/mock-data/fund-hospital-payments.mock.js"></script>
@@ -63952,7 +63964,7 @@ button[data-hospital-decision-save-v281="true"]:disabled{
 <script src="js/menu-consider-step3-wording.js"></script>
 
 <!-- แจ้งเคลม > ติดตามการโอนเงิน > รายละเอียด: functional history tabs -->
-<script src="js/transfer-claim-detail-tabs.js?v=383"></script>
+<script src="js/transfer-claim-detail-tabs.js?v=849"></script>
 
 <!-- แจ้งเคลม > ติดตามการโอนเงิน > รายละเอียด: scoped visual refresh -->
 <link rel="stylesheet" href="css/transfer-claim-detail-refresh.css?v=383">
@@ -63968,7 +63980,7 @@ button[data-hospital-decision-save-v281="true"]:disabled{
 <link rel="stylesheet" href="css/claim-detail-icon-actions.css?v=1">
 <script src="js/claim-detail-action-tooltips.js?v=2"></script>
 <link rel="stylesheet" href="css/menu-claim-record-death-mock.css?v=446">
-<script src="js/menu-claim-record-death-mock.js?v=446"></script>
+<script src="js/menu-claim-record-death-mock.js?v=849"></script>
 
 <style id="v144-transfer-tracking-premium-reference">
   /* แจ้งเคลม > ติดตามการโอนเงิน — scoped visual system based on the supplied v21 reference. */
@@ -64651,6 +64663,41 @@ button[data-hospital-decision-save-v281="true"]:disabled{
   transferTrackingState.pageSize=10;
   transferTrackingState.page=1;
   const sourceRows=()=>transferTrackingState.mode==='hospital'?hospitalRows:[...(window.deathTransferPendingRows||[]),...authorizedRows(),...customerRows].filter(row=>rowStatusKey(row)!=='pending'||isDeathDisabilityTransfer(row)||!!row.authorizationTransferId);
+  // Case-level read model: independent of the tracking page's mode, search and status filters.
+  window.getCustomerTransfersForCase=function(caseNo){
+    const target=String(caseNo||'').trim().toUpperCase();
+    if(!/^CC[A-Z0-9-]+$/.test(target))return [];
+    const seen=new Set();
+    const all=[...(window.deathTransferPendingRows||[]),...authorizedRows(),...customerRows,...(window.dashboardTransferRows||[])];
+    const dateOrder=value=>{
+      const text=String(value||'');
+      const thai=text.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}):(\d{2}))?/);
+      if(thai)return Number(`${thai[3]}${thai[2]}${thai[1]}${thai[4]||'00'}${thai[5]||'00'}${thai[6]||'00'}`);
+      const iso=text.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}):(\d{2}))?/);
+      return iso?Number(`${iso[1]}${iso[2]}${iso[3]}${iso[4]||'00'}${iso[5]||'00'}${iso[6]||'00'}`):0;
+    };
+    return all.flatMap(row=>{
+      if(!/^PMC\d+$/i.test(String(row.refNo||'')))return [];
+      const claims=Array.isArray(row.claims)&&row.claims.length?row.claims:[{
+        claimNo:row.claimNo,
+        caseNo:row.caseNo||claimCase(row.claimNo,0),
+        amount:row.amount
+      }];
+      const matches=claims.filter(item=>String(item.caseNo||'').trim().toUpperCase()===target);
+      const key=`${String(row.refNo).toUpperCase()}:${target}`;
+      if(!matches.length||seen.has(key))return [];
+      seen.add(key);
+      return [{
+        refNo:row.refNo,caseNo:target,
+        claimNos:[...new Set(matches.map(item=>item.claimNo).filter(Boolean))],
+        caseAmount:matches.reduce((total,item)=>total+(Number(String(item.amount||0).replace(/,/g,''))||0),0),
+        transferAmount:Number(String(row.amount||0).replace(/,/g,''))||0,
+        created:row.created||'-',notifyDate:row.notifyDate||'-',transferDate:row.transferDate||'-',
+        payee:row.payee||row.recipient||'-',bank:row.bank||'-',account:row.account||'-',
+        status:displayStatus(row),statusKey:rowStatusKey(row),failureReason:row.failureReason||'',bankResponse:row.bankResponse||''
+      }];
+    }).sort((left,right)=>dateOrder(right.notifyDate!=='-'?right.notifyDate:right.created)-dateOrder(left.notifyDate!=='-'?left.notifyDate:left.created)||String(right.refNo).localeCompare(String(left.refNo)));
+  };
   let transferDateTouched=false;
   document.addEventListener('focusin',event=>{
     const target=event.target;
@@ -65274,13 +65321,13 @@ button[data-hospital-decision-save-v281="true"]:disabled{
     if(header)header.innerHTML=`<span class="material-icons-round" aria-hidden="true">${icon}</span>${label}`;
   }
   window.openTransferTrackingDetail=function(index){
-    const row=transferTrackingState.rows[index];
+    const row=typeof index==='number'?transferTrackingState.rows[index]:index;
     if(!row||typeof baseOpenDetail!=='function')return;
     activeDetailRow=row;
     const openClaimDialog=document.getElementById('tdrHcgClaimDialog');
     if(openClaimDialog?.open)openClaimDialog.close();
     baseOpenDetail(index);
-    const hospital=transferTrackingState.mode==='hospital';
+    const hospital=row.transferMode==='hospital';
     const detailPage=document.getElementById('transferClaimDetailPage');
     if(detailPage)detailPage.dataset.transferDetailMode=hospital?'hospital':'customer';
     const actionMessage=document.getElementById('tdrClaimActionMessage');
@@ -65299,7 +65346,7 @@ button[data-hospital-decision-save-v281="true"]:disabled{
     const claimTab=document.getElementById('tdrTabClaim');
     if(claimTab)claimTab.textContent=hospital?'รายการเคลมใน HCG':'ข้อมูลการเคลม';
     const firstLabel=document.querySelector('#tdrClaimSummary .tdr-info-item div>span');
-    if(firstLabel)firstLabel.textContent=transferTrackingState.mode==='hospital'?'เลขที่ HCG':'เลขที่ PMC';
+    if(firstLabel)firstLabel.textContent=hospital?'เลขที่ HCG':'เลขที่ PMC';
     const detailStatus=document.querySelector('#tdrClaimSummary .tdr-status');
     if(detailStatus)detailStatus.textContent=displayStatus(row);
     const claimBody=document.getElementById('tdrClaimTableBody');
@@ -65609,7 +65656,7 @@ button[data-hospital-decision-save-v281="true"]:disabled{
 <link rel="stylesheet" href="css/menu-form-downloads.css?v=738">
 <script src="js/menu-form-downloads.js?v=738"></script>
 <script src="js/menu-consider-death-place.js?v=570"></script>
-<script src="js/data/home-announcements.js?v=843"></script>
+<script src="js/data/home-announcements.js?v=856"></script>
 <script src="js/menu-home-announcements.js?v=468"></script>
 <script src="js/menu-hospital-status-mocks.js?v=505"></script>
 <link rel="stylesheet" href="css/menu-hospital-status-mocks.css?v=506" />
@@ -65635,5 +65682,9 @@ button[data-hospital-decision-save-v281="true"]:disabled{
 <script src="js/mock-data/claim-cancellation.mock.js?v=843"></script>
 <script src="js/claim-cancellation-rules.js?v=831"></script>
 <script src="js/menu-claim-cancellation.js?v=843"></script>
+<link rel="stylesheet" href="css/menu-transfer-tracking-design.css?v=844">
+<!-- รายละเอียดการแจ้งเคลม: แสดงรายการ PMC ทุกเลขที่ผูกกับ Case -->
+<link rel="stylesheet" href="css/menu-transfer-case-details.css?v=867">
+<script src="js/menu-transfer-case-details.js?v=866"></script>
 </body>
 </html>
