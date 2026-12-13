@@ -5,10 +5,10 @@
 (function () {
   'use strict';
 
-  const TAB_KEYS = ['claim', 'activity', 'transfer', 'settlement'];
+  const TAB_KEYS = ['claim', 'activity', 'transfer', 'transferDetails', 'settlement'];
   let currentRow = null;
   const availableTabs = () => currentRow?.transferMode === 'hospital'
-    ? TAB_KEYS : TAB_KEYS.filter(key => key !== 'transfer');
+    ? TAB_KEYS.filter(key => key !== 'transferDetails') : TAB_KEYS.filter(key => key !== 'transfer');
 
   function escapeHtml(value) {
     return String(value == null ? '-' : value)
@@ -239,6 +239,8 @@
     if (!currentRow) return;
     const transferTab = document.getElementById('tdrTabTransfer');
     if (transferTab) transferTab.hidden = currentRow.transferMode !== 'hospital';
+    const detailsTab = document.getElementById('tdrTabTransferDetails');
+    if (detailsTab) detailsTab.hidden = currentRow.transferMode === 'hospital';
     renderActivity(currentRow);
     renderTransfer(currentRow);
     renderSettlement(currentRow);
