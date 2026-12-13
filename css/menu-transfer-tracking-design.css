@@ -1,0 +1,100 @@
+/* แจ้งเคลม > ติดตามการโอนเงิน: page hierarchy and responsive surface polish. */
+#transferTrackingPage.tt-redesign {
+  --tt-design-ink: #17324d;
+  --tt-design-blue: #1458d6;
+  --tt-design-line: #dce7f1;
+}
+
+#transferTrackingPage.tt-redesign .tt-page-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 8px 2px 20px;
+}
+
+#transferTrackingPage.tt-redesign .tt-page-heading-icon {
+  flex: 0 0 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #e9f2ff;
+  color: var(--tt-design-blue);
+  box-shadow: inset 0 0 0 1px #d5e5ff;
+}
+
+#transferTrackingPage.tt-redesign .tt-page-heading-icon .material-icons-round {
+  font-size: 28px !important;
+}
+
+#transferTrackingPage.tt-redesign .tt-page-heading-copy { min-width: 0; }
+#transferTrackingPage.tt-redesign .tt-page-eyebrow {
+  margin: 0 0 3px;
+  color: #58728c;
+  font-size: 14px !important;
+  font-weight: 700;
+}
+#transferTrackingPage.tt-redesign .tt-page-heading h1 {
+  margin: 0;
+  color: #123454;
+  font-size: clamp(26px, 2vw, 32px) !important;
+  font-weight: 800;
+  line-height: 1.2;
+}
+#transferTrackingPage.tt-redesign .tt-page-intro {
+  margin: 5px 0 0;
+  color: #647b91;
+  font-size: 16px !important;
+  line-height: 1.4;
+}
+
+#transferTrackingPage.tt-redesign .tt-transfer-type-tabs {
+  margin-bottom: 16px;
+  background: #eaf1f8;
+}
+#transferTrackingPage.tt-redesign .tt-transfer-type-tab.active {
+  color: #124fae;
+  box-shadow: 0 2px 8px rgba(22, 70, 120, .12);
+}
+#transferTrackingPage.tt-redesign .tt-filter-redesign {
+  border-color: var(--tt-design-line) !important;
+  box-shadow: 0 4px 18px rgba(23, 50, 77, .05) !important;
+}
+#transferTrackingPage.tt-redesign .tt-monitor-label {
+  color: #455d75 !important;
+  font-weight: 700 !important;
+}
+#transferTrackingPage.tt-redesign .tt-monitor-input {
+  border-radius: 10px !important;
+}
+#transferTrackingPage.tt-redesign .tt-status-filter-bar {
+  margin-bottom: 18px !important;
+  box-shadow: 0 4px 18px rgba(23, 50, 77, .05) !important;
+}
+#transferTrackingPage.tt-redesign .tt-results-surface {
+  border-color: var(--tt-design-line);
+  box-shadow: 0 8px 28px rgba(23, 50, 77, .07);
+}
+#transferTrackingPage.tt-redesign .tt-results-head h2 {
+  color: var(--tt-design-ink);
+  font-weight: 800;
+}
+#transferTrackingPage.tt-redesign .tt-table thead th {
+  background: #126da8 !important;
+  font-weight: 700 !important;
+}
+#transferTrackingPage.tt-redesign .tt-table tbody tr.tt-main-row:hover > td {
+  background: #f3f9ff !important;
+}
+#transferTrackingPage.tt-redesign .tt-table .tt-money {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  #transferTrackingPage.tt-redesign .tt-page-heading { gap: 11px; padding: 4px 0 16px; }
+  #transferTrackingPage.tt-redesign .tt-page-heading-icon { flex-basis: 44px; height: 44px; border-radius: 12px; }
+  #transferTrackingPage.tt-redesign .tt-page-heading-icon .material-icons-round { font-size: 23px !important; }
+  #transferTrackingPage.tt-redesign .tt-page-intro { font-size: 14px !important; }
+  #transferTrackingPage.tt-redesign .tt-transfer-type-tabs { display: flex; width: 100%; }
+  #transferTrackingPage.tt-redesign .tt-transfer-type-tab { flex: 1 0 auto; }
+}
