@@ -372,12 +372,12 @@
     var upload=r.status==='ยกเลิกแล้ว'?'':'<div class="ex-upload-panel"><span class="ex-upload-title">แนบเอกสารเพิ่มเติม</span><div class="ex-upload-picker"><input id="exUpload" class="ex-upload-input" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx" aria-describedby="exUploadHint exUploadSelection"><label class="ex-upload-choose" for="exUpload">'+icon('upload_file')+'เลือกไฟล์</label><span id="exUploadSelection" class="ex-upload-selection" aria-live="polite">ยังไม่ได้เลือกไฟล์</span></div><p id="exUploadHint" class="ex-hint">PDF, รูปภาพ, Word, Excel · ไม่เกิน 1 MB ต่อไฟล์ใน Preview</p><button type="button" class="fm-btn fm-primary ex-upload-submit" data-ex="upload" data-id="'+esc(r.id)+'" disabled>'+icon('attach_file')+'แนบเอกสาร</button></div>';
     var approval='';
     if(r.requestedAt){
-      var events=[['ผู้ส่งขออนุมัติ',r.requestedBy],['วันที่ส่งขออนุมัติ',displayDate(r.requestedAt)]];
-      if(r.approvedAt)events.push(['ผู้อนุมัติ',r.approvedBy],['วันที่อนุมัติ',displayDate(r.approvedAt)]);
-      if(r.approvalEditedAt)events.push(['สาเหตุก่อนอนุมัติ',r.approvalOriginalReason,true],['ยอดเงินก่อนอนุมัติ',money(r.approvalOriginalAmountSatang)+' บาท'],['ผู้แก้ไขข้อมูล',r.approvalEditedBy],['วันที่แก้ไขข้อมูล',displayDate(r.approvalEditedAt)]);
+      var events=[['ผู้ส่งขอตรวจสอบ',r.requestedBy],['วันที่ส่งขอตรวจสอบ',displayDate(r.requestedAt)]];
+      if(r.approvedAt)events.push(['ผู้ตรวจสอบ',r.approvedBy],['วันที่ตรวจสอบ',displayDate(r.approvedAt)]);
+      if(r.approvalEditedAt)events.push(['สาเหตุก่อนตรวจสอบ',r.approvalOriginalReason,true],['ยอดเงินก่อนตรวจสอบ',money(r.approvalOriginalAmountSatang)+' บาท'],['ผู้แก้ไขข้อมูล',r.approvalEditedBy],['วันที่แก้ไขข้อมูล',displayDate(r.approvalEditedAt)]);
       if(r.approvedAt)events.push(['หักวงเงินที่ใช้ไปของผู้เอาประกัน',money(r.insuredLimitDeductionSatang)+' บาท']);
       if(r.approvedAt&&r.approvalNote)events.push(['หมายเหตุ (เพิ่มเติม)',r.approvalNote,true]);
-      approval=modalSection('ข้อมูลการอนุมัติ','verified',detailList(events));
+      approval=modalSection('ข้อมูลการตรวจสอบ','verified',detailList(events));
     }
     var canceled=r.status==='ยกเลิกแล้ว'?modalSection('ข้อมูลการยกเลิก','cancel',detailList([['เหตุผลการยกเลิก',r.cancelReason,true],['ผู้ยกเลิก',r.canceledBy],['วันเวลา',displayDate(r.canceledAt)]])):'';
     var workflow=(canRequest(r)?'<button type="button" class="fm-btn ex-request-btn" data-ex="requestApproval" data-id="'+esc(r.id)+'"'+(hasFiles(r)?'':' disabled title="ต้องแนบเอกสารก่อนส่งขออนุมัติ"')+'>'+icon('send')+'ส่งขออนุมัติ</button>':'')+(canCancel(r)&&activePage==='excess_approval'?'<button type="button" class="fm-btn ex-confirm-cancel" data-ex="cancel" data-id="'+esc(r.id)+'">'+icon('cancel')+'ยกเลิกรายการ</button>':'')+(canApprove(r)?'<button type="button" class="fm-btn ex-approve-btn" data-ex="approve" data-id="'+esc(r.id)+'">'+icon('check_circle')+'อนุมัติรายการ</button>':'');
