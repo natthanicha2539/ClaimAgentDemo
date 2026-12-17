@@ -1,0 +1,64 @@
+/* แจ้งเคลม > เพิ่มบัญชีรับสินไหม: ผลตรวจชื่อบัญชี */
+#claimModalBox:has(.claim-bank-verify-modal) { width: min(760px, 96vw) !important; max-width: 760px !important; }
+#claimModalBox .claim-bank-verify-modal { display: flex; flex-direction: column; max-height: min(92vh, 900px); background: #fff; color: #233449; }
+#claimModalBox .claim-bank-verify-head { display: flex; align-items: center; gap: 14px; padding: 19px 24px; border-bottom: 1px solid #dce7f2; }
+#claimModalBox .claim-bank-verify-head-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: #e8f4ff; color: #0879bf; font-size: 25px !important; }
+#claimModalBox .claim-bank-verify-head > div { min-width: 0; flex: 1; }
+#claimModalBox .claim-bank-verify-head h3 { margin: 0; color: #163b5a; font-size: 21px !important; font-weight: 800 !important; line-height: 1.3 !important; }
+#claimModalBox .claim-bank-verify-head p { margin: 3px 0 0; color: #607389; font-size: 14px !important; line-height: 1.45 !important; }
+#claimModalBox .claim-bank-verify-close { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #b91c1c; color: #fff; cursor: pointer; }
+#claimModalBox .claim-bank-verify-body { overflow-y: auto; padding: 21px 24px 22px; }
+#claimModalBox .claim-bank-verify-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+#claimModalBox .claim-bank-verify-fields label { display: grid; align-content: start; gap: 7px; min-width: 0; color: #475569; font-size: 15px; font-weight: 800; }
+#claimModalBox .claim-bank-verify-fields b { color: #dc2626; }
+#claimModalBox .claim-bank-verify-fields input,
+#claimModalBox .claim-bank-verify-fields select { width: 100%; height: 48px; border: 1px solid #cbd5e1; border-radius: 9px; background: #fff; padding: 0 12px; color: #1e293b; font-size: 16px !important; outline: none; }
+#claimModalBox .claim-bank-verify-fields input:focus,
+#claimModalBox .claim-bank-verify-fields select:focus { border-color: #0879bf; box-shadow: 0 0 0 3px #e0f2fe; }
+#claimModalBox .claim-bank-verify-beneficiary { grid-column: 1 / -1; }
+#claimModalBox .claim-bank-verify-beneficiary[hidden] { display: none !important; }
+#claimModalBox .claim-bank-verify-checkbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; border: 1px solid #d1e6f8; border-radius: 12px; background: #f4faff; padding: 13px 16px; }
+#claimModalBox .claim-bank-verify-checkbar strong { font-size: 16px; font-weight: 800; }
+#claimModalBox .claim-bank-verify-checkbar p { margin: 2px 0 0; color: #607389; font-size: 14px !important; line-height: 1.4 !important; }
+#claimModalBox #claimBankVerifyButton { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none; min-height: 42px; border: 0; border-radius: 9px; background: #0879bf; padding: 0 17px; color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; }
+#claimModalBox #claimBankVerifyButton:disabled { opacity: .6; cursor: wait; }
+#claimModalBox #claimBankVerifyButton .material-icons-round { font-size: 20px !important; }
+#claimModalBox .claim-bank-verify-spinner { animation: claim-bank-verify-spin 1s linear infinite; }
+@keyframes claim-bank-verify-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #claimModalBox .claim-bank-verify-spinner { animation: none; } }
+#claimModalBox .claim-bank-verify-result { display: flex; align-items: flex-start; gap: 12px; margin-top: 15px; border: 1px solid #dbe5ef; border-radius: 12px; background: #f8fafc; padding: 16px; }
+#claimModalBox .claim-bank-verify-result > .material-icons-round { flex: none; color: #64748b; font-size: 24px !important; }
+#claimModalBox .claim-bank-verify-result strong { font-size: 16px; font-weight: 800; }
+#claimModalBox .claim-bank-verify-result p { margin: 3px 0 0; color: #50657a; font-size: 14px !important; line-height: 1.45 !important; }
+#claimModalBox .claim-bank-verify-result.is-match { border-color: #a7dfbb; background: #f1fbf5; }
+#claimModalBox .claim-bank-verify-result.is-pending { border-color: #bcdcf3; background: #f4faff; }
+#claimModalBox .claim-bank-verify-result.is-pending > .material-icons-round { color: #0879bf; }
+#claimModalBox .claim-bank-verify-result.is-match > .material-icons-round { color: #16803d; }
+#claimModalBox .claim-bank-verify-result.is-mismatch { border-color: #f7d795; background: #fff9e9; }
+#claimModalBox .claim-bank-verify-result.is-mismatch > .material-icons-round { color: #c78013; }
+#claimModalBox .claim-bank-verify-result.is-error { border-color: #fecaca; background: #fff4f4; }
+#claimModalBox .claim-bank-verify-result.is-error > .material-icons-round { color: #bd3333; }
+#claimModalBox .claim-bank-verify-result-content { min-width: 0; flex: 1; }
+#claimModalBox .claim-bank-verify-result-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#claimModalBox .claim-bank-verify-demo { border-radius: 999px; background: #e7edf5; padding: 4px 9px; color: #526274; font-size: 12px; font-weight: 800; }
+#claimModalBox .claim-bank-verify-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 13px; }
+#claimModalBox .claim-bank-verify-compare > div { min-width: 0; border: 1px solid #e3e9ee; border-radius: 9px; background: rgba(255,255,255,.9); padding: 11px 13px; }
+#claimModalBox .claim-bank-verify-compare span { display: block; color: #64748b; font-size: 13px; font-weight: 700; }
+#claimModalBox .claim-bank-verify-compare strong { display: block; margin-top: 4px; overflow-wrap: anywhere; color: #26384c; font-size: 17px; line-height: 1.35; }
+#claimModalBox .claim-bank-verify-result.is-mismatch .claim-bank-verify-compare > div:last-child { border-color: #f2cf8d; }
+#claimModalBox .claim-bank-verify-result .claim-bank-verify-guidance { margin-top: 10px; color: #9a5b05; font-weight: 700 !important; }
+#claimModalBox .claim-bank-verify-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; border-top: 1px solid #dce7f2; background: #fff; padding: 13px 24px; }
+#claimModalBox .claim-bank-verify-actions button { min-height: 43px; border: 1px solid #cbd5e1; border-radius: 9px; background: #fff; padding: 0 20px; color: #475569; font-size: 15px; font-weight: 800; cursor: pointer; }
+#claimModalBox #claimBankVerifySave { border-color: #16803d; background: #16803d; color: #fff; }
+#claimModalBox #claimBankVerifySave:disabled { border-color: #cbd5e1; background: #e2e8f0; color: #64748b; cursor: not-allowed; }
+@media (max-width: 600px) {
+  #claimModalBox .claim-bank-verify-head { padding: 15px 17px; }
+  #claimModalBox .claim-bank-verify-head h3 { font-size: 18px !important; }
+  #claimModalBox .claim-bank-verify-body { padding: 17px; }
+  #claimModalBox .claim-bank-verify-fields { grid-template-columns: 1fr; gap: 13px; }
+  #claimModalBox .claim-bank-verify-checkbar { align-items: stretch; flex-direction: column; }
+  #claimModalBox #claimBankVerifyButton { width: 100%; }
+  #claimModalBox .claim-bank-verify-compare { grid-template-columns: 1fr; }
+  #claimModalBox .claim-bank-verify-actions { flex-wrap: wrap; padding: 12px 17px; }
+  #claimModalBox .claim-bank-verify-actions button { flex: 1; }
+}

@@ -1,0 +1,235 @@
+/* แจ้งเคลมลูกค้า: หน้าต่างยืนยันยอดจ่ายเกินสิทธิ์ */
+#claimModalBox:has(.over-coverage-modal) {
+  width: min(720px, 96vw) !important;
+  max-width: 720px !important;
+  margin-top: 0 !important;
+  border-radius: 20px !important;
+}
+
+#claimModalBox .over-coverage-modal {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 24px);
+  color: #242629;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+#claimModalBox .over-coverage-content {
+  overflow-y: auto;
+  padding: 16px 28px 14px;
+}
+
+#claimModalBox .over-coverage-insured {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  border: 1px solid #56c7f5;
+  border-radius: 17px;
+  background: #eaf4ff;
+  padding: 14px 18px;
+}
+
+#claimModalBox .over-coverage-insured-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  background: #087fc4;
+  font-size: 26px !important;
+}
+
+#claimModalBox .over-coverage-insured-details { min-width: 0; }
+#claimModalBox .over-coverage-insured-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 2px;
+  color: #71767b;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+#claimModalBox .over-coverage-insured-eyebrow .material-icons-round { color: #087fc4; font-size: 18px !important; }
+#claimModalBox .over-coverage-insured-name { display: block; font-size: 20px; font-weight: 800; line-height: 1.3; }
+#claimModalBox .over-coverage-insured-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px; }
+#claimModalBox .over-coverage-insured-tags span { border-radius: 999px; padding: 4px 10px; font-size: 13px; line-height: 1.3; white-space: nowrap; }
+#claimModalBox .over-coverage-product { background: #087fc4; color: #fff; }
+#claimModalBox .over-coverage-tag { border: 1px solid #bdc4cb; color: #33383d; }
+
+#claimModalBox .over-coverage-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 12px 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #d9dde1;
+}
+#claimModalBox .over-coverage-heading > .material-icons-round { color: #ef771b; font-size: 28px !important; }
+#claimModalBox .over-coverage-heading h3 { margin: 0; font-size: 21px !important; font-weight: 800 !important; line-height: 1.3 !important; }
+#claimModalBox .over-coverage-heading p { margin: 2px 0 0; color: #777b80; font-size: 15px !important; font-weight: 400 !important; line-height: 1.4 !important; }
+
+#claimModalBox .over-coverage-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid #f3d06b;
+  border-radius: 13px;
+  background: #fff8e5;
+  padding: 11px 16px;
+  color: #98740b;
+}
+#claimModalBox .over-coverage-intro > .material-icons-round { flex: none; font-size: 24px !important; }
+#claimModalBox .over-coverage-intro h4 { margin: 0 0 2px; color: #c59a13; font-size: 19px !important; font-weight: 800 !important; line-height: 1.3 !important; }
+#claimModalBox .over-coverage-intro p { margin: 0; color: #8d711c; font-size: 15px !important; font-weight: 400 !important; line-height: 1.4 !important; }
+
+#claimModalBox .over-coverage-summary { display: grid; gap: 6px; margin-top: 12px; }
+#claimModalBox .over-coverage-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  border-radius: 10px;
+  padding: 8px 18px;
+  background: #f4f5f7;
+}
+#claimModalBox .over-coverage-summary-row:nth-child(2) { background: #eaf4ff; color: #087fc4; }
+#claimModalBox .over-coverage-summary-row:nth-child(3) { background: #fdf0ef; color: #c73d16; }
+#claimModalBox .over-coverage-summary-row span,
+#claimModalBox .over-coverage-summary-row b { font-size: 19px !important; font-weight: 800 !important; line-height: 1.3 !important; }
+#claimModalBox .over-coverage-summary-row b { white-space: nowrap; }
+
+#claimModalBox .over-coverage-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+#claimModalBox .over-coverage-fields label { min-width: 0; }
+#claimModalBox .over-coverage-fields label > span { display: block; margin-bottom: 6px; font-size: 16px !important; font-weight: 800 !important; line-height: 1.35 !important; }
+#claimModalBox .over-coverage-fields label:nth-child(2) > span { color: #c73d16; }
+#claimModalBox .over-coverage-fields em { color: #d12e12; font-style: normal; }
+#claimModalBox .over-coverage-fields input {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #bbc1c7;
+  border-radius: 8px;
+  padding: 0 18px;
+  background: #fff;
+  color: #242629;
+  font-size: 19px !important;
+  line-height: 1.3 !important;
+  outline: none;
+}
+#claimModalBox .over-coverage-fields label:nth-child(2) input { border-color: #4d3838; background: #fdf0ef; }
+#claimModalBox .over-coverage-fields input:focus { border-color: #087fc4; box-shadow: 0 0 0 3px #d6ecff; }
+#claimModalBox .over-coverage-fields input.border-red-500 { border-color: #dc2626; }
+#claimModalBox .over-coverage-fields p,
+#claimModalBox .over-coverage-total #overCoverageTotalError { margin: 6px 0 0; color: #b91c1c; font-size: 13px !important; font-weight: 700 !important; line-height: 1.4 !important; }
+
+#claimModalBox .over-coverage-total { margin-top: 12px; border-radius: 12px; padding: 10px 14px; background: #eaf4ff; text-align: center; }
+#claimModalBox .over-coverage-total > p:first-child { margin: 0 0 2px; color: #777b80; font-size: 14px !important; font-weight: 400 !important; line-height: 1.35 !important; }
+#claimModalBox .over-coverage-total strong { display: block; color: #087fc4; font-size: 22px !important; font-weight: 800 !important; line-height: 1.3 !important; }
+
+#claimModalBox .over-coverage-modal .over-coverage-confirm {
+  display: grid !important;
+  grid-template-columns: 28px 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  margin: 12px 0 0;
+  border: 1px solid #f2c96f;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(73, 55, 24, .08);
+  padding: 12px 20px;
+  color: #27303a;
+  cursor: pointer;
+}
+#claimModalBox .over-coverage-modal .over-coverage-confirm:focus-within { border-color: #087fc4; box-shadow: 0 0 0 3px #dcefff; }
+#claimModalBox .over-coverage-modal .over-coverage-confirm::before {
+  content: "✓";
+  display: grid;
+  grid-column: 2;
+  grid-row: 1;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #cf8221;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1;
+}
+#claimModalBox .over-coverage-modal .over-coverage-confirm input {
+  display: block !important;
+  grid-column: 1;
+  grid-row: 1;
+  width: 28px !important;
+  min-width: 28px;
+  height: 28px !important;
+  margin: 0 !important;
+  accent-color: #087fc4;
+}
+#claimModalBox .over-coverage-modal .over-coverage-confirm-copy {
+  display: block !important;
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.45 !important;
+}
+#claimModalBox .over-coverage-modal .over-coverage-confirm-copy strong { display: block; font-size: 17px !important; font-weight: 800 !important; line-height: 1.4 !important; }
+#claimModalBox .over-coverage-modal .over-coverage-confirm-copy small { display: block; margin-top: 3px; color: #71767b; font-size: 15px !important; line-height: 1.45 !important; }
+#claimModalBox .over-coverage-modal .over-coverage-required-badge {
+  grid-column: 4;
+  grid-row: 1;
+  justify-self: end;
+  border-radius: 999px;
+  background: #fff0ee;
+  padding: 6px 12px;
+  color: #c34125;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  white-space: nowrap;
+}
+
+#claimModalBox .over-coverage-actions { display: flex; justify-content: flex-end; gap: 10px; flex: none; border-top: 1px solid #d9dde1; padding: 10px 28px; background: #fff; }
+#claimModalBox .over-coverage-actions button { min-height: 44px; border: 1px solid #222; border-radius: 8px; padding: 0 20px; background: #fff; color: #222; font-size: 16px !important; font-weight: 700 !important; line-height: 1.3 !important; }
+#claimModalBox .over-coverage-actions #confirmOverCoverageBtn { border-color: #087fc4; background: #087fc4; color: #fff; }
+#claimModalBox .over-coverage-actions #confirmOverCoverageBtn:disabled { border-color: #dedede; background: #dedede; color: #9e9e9e; cursor: not-allowed; }
+
+@media (max-width: 640px) {
+  #claimModalBox .over-coverage-content { padding: 15px; }
+  #claimModalBox .over-coverage-insured { gap: 10px; padding: 12px; }
+  #claimModalBox .over-coverage-insured-icon { width: 42px; height: 42px; font-size: 25px !important; }
+  #claimModalBox .over-coverage-insured-name { font-size: 18px; }
+  #claimModalBox .over-coverage-insured-tags span { font-size: 12px; white-space: normal; }
+  #claimModalBox .over-coverage-heading { margin: 12px 0 10px; padding-bottom: 10px; }
+  #claimModalBox .over-coverage-heading h3 { font-size: 20px !important; }
+  #claimModalBox .over-coverage-heading p { font-size: 15px !important; }
+  #claimModalBox .over-coverage-intro { gap: 10px; padding: 12px; }
+  #claimModalBox .over-coverage-intro h4 { font-size: 19px !important; }
+  #claimModalBox .over-coverage-intro p { font-size: 14px !important; }
+  #claimModalBox .over-coverage-summary-row { min-height: 46px; padding: 8px 12px; }
+  #claimModalBox .over-coverage-summary-row span,
+  #claimModalBox .over-coverage-summary-row b { font-size: 16px !important; }
+  #claimModalBox .over-coverage-fields { grid-template-columns: 1fr; gap: 12px; }
+  #claimModalBox .over-coverage-fields input { height: 46px; font-size: 18px !important; }
+  #claimModalBox .over-coverage-modal .over-coverage-confirm { grid-template-columns: 26px 28px minmax(0, 1fr); gap: 9px; padding: 12px; }
+  #claimModalBox .over-coverage-modal .over-coverage-confirm input { width: 26px !important; min-width: 26px; height: 26px !important; }
+  #claimModalBox .over-coverage-modal .over-coverage-confirm::before { width: 27px; height: 27px; font-size: 18px; }
+  #claimModalBox .over-coverage-modal .over-coverage-confirm-copy strong { font-size: 16px !important; }
+  #claimModalBox .over-coverage-modal .over-coverage-confirm-copy small { font-size: 14px !important; }
+  #claimModalBox .over-coverage-modal .over-coverage-required-badge { grid-column: 3; grid-row: 2; justify-self: start; margin-top: 2px; font-size: 13px !important; }
+  #claimModalBox .over-coverage-actions { padding: 10px 15px; }
+  #claimModalBox .over-coverage-actions button { flex: 1; min-width: 0; padding: 0 8px; font-size: 14px !important; }
+}
+
+@media (min-width: 641px) and (max-width: 860px) {
+  #claimModalBox .over-coverage-modal .over-coverage-confirm { grid-template-columns: 28px 32px minmax(0, 1fr); }
+  #claimModalBox .over-coverage-modal .over-coverage-required-badge { grid-column: 3; grid-row: 2; justify-self: start; margin-top: 2px; }
+}
+
