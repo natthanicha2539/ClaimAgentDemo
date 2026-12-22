@@ -9751,12 +9751,79 @@ body > .min-h-screen > main,
         </div>
       </section>
 
+      <!-- แจ้งเคลม: เลือกผลิตภัณฑ์ก่อนค้นหาผู้เอาประกัน -->
+      <section id="claimProductSelectionPage" class="page hidden px-2 py-3 lg:px-4 lg:py-5">
+        <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-card">
+          <h3 class="text-2xl font-extrabold text-slate-800">เลือกผลิตภัณฑ์</h3>
+          <p class="mt-1 text-lg font-semibold text-slate-500">เลือกผลิตภัณฑ์เพื่อค้นหาผู้เอาประกัน</p>
+          <div id="claimProductSelectionButtons" role="group" aria-label="เลือกผลิตภัณฑ์">
+            <button type="button" data-product="all"><span class="material-icons-round" aria-hidden="true">groups</span>ค้นหาทั้งหมด</button>
+            <button type="button" data-product="PH"><span class="material-icons-round" aria-hidden="true">favorite</span>แจ้งเคลม PH</button>
+            <button type="button" data-product="PA"><span class="material-icons-round" aria-hidden="true">school</span>แจ้งเคลม PA</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- แจ้งเคลม PA: ค้นหาสถานศึกษาก่อนค้นหาผู้เอาประกัน -->
+      <section id="claimPaSchoolSearchPage" class="page hidden px-2 py-3 lg:px-4 lg:py-5">
+        <section class="claim-pa-school-card">
+          <nav class="claim-product-switcher" aria-label="เลือกการค้นหาตามผลิตภัณฑ์">
+            <button type="button" data-product="all" aria-pressed="false"><span class="material-icons-round" aria-hidden="true">groups</span>ค้นหาทั้งหมด</button>
+            <button type="button" data-product="PH" aria-pressed="false"><span class="material-icons-round" aria-hidden="true">favorite</span>แจ้งเคลม PH</button>
+            <button type="button" data-product="PA" aria-pressed="true"><span class="material-icons-round" aria-hidden="true">school</span>แจ้งเคลม PA</button>
+          </nav>
+          <div class="claim-pa-limit-row"><aside class="claim-limit-card" aria-label="วงเงินคงเหลือผู้คีย์เคลม"><div class="claim-limit-icon-wrap"><div class="claim-limit-icon-box"><span class="material-icons-round" aria-hidden="true">paid</span></div></div><div class="claim-limit-content"><div class="claim-limit-head"><span class="claim-limit-label">วงเงินคงเหลือ (ผู้คีย์เคลม)</span><span class="material-icons-round claim-limit-more" aria-hidden="true">more_vert</span></div><div id="claimPaRemainingLimitAmount" class="claim-limit-amount">THB&nbsp;&nbsp;30,000.00</div></div></aside></div>
+          <div id="claimPaSchoolStage" class="claim-pa-stage">
+            <h3 id="claimPaSearchHeading"><span class="claim-pa-step-number" aria-hidden="true">1</span>ค้นหาและเลือกสถานศึกษา</h3>
+            <p class="claim-pa-step-hint">เลือกสถานศึกษาก่อน เพื่อค้นหาผู้เอาประกันเฉพาะแห่งนั้น</p>
+            <form id="claimPaSchoolSearchForm" novalidate>
+              <label><span>ปีการศึกษา</span><select id="claimPaAcademicYear" aria-label="ปีการศึกษา"></select></label>
+              <label><span>จังหวัดสถานศึกษา</span><select id="claimPaSchoolProvinceFilter" aria-label="เลือกจังหวัดสถานศึกษา"></select></label>
+              <label><span>ชื่อสถานศึกษา หรือ AppID</span><span class="claim-pa-search-input"><span class="material-icons-round" aria-hidden="true">search</span><input id="claimPaSchoolKeyword" type="search" autocomplete="off" placeholder="พิมพ์ชื่อสถานศึกษา หรือ AppID"></span></label>
+            </form>
+            <div id="claimPaSchoolDemoExamples" class="claim-pa-school-demo-examples" hidden><div class="claim-pa-school-demo-heading"><span class="material-icons-round" aria-hidden="true">science</span><div><strong>ตัวอย่างสถานศึกษา Demo</strong><small>กดสถานศึกษาเพื่อทดลองค้นหาผู้เอาประกัน</small></div></div><div id="claimPaSchoolDemoButtons" class="claim-pa-school-demo-buttons" role="group" aria-label="ตัวอย่างสถานศึกษา Demo"></div></div>
+            <p id="claimPaSchoolMatchesStatus" class="claim-pa-results-heading" role="status"></p>
+            <div id="claimPaSchoolMatches" class="claim-pa-school-matches" aria-live="polite"></div>
+          </div>
+          <section id="claimPaInsuredSection" class="claim-pa-insured-section hidden" aria-label="ค้นหาผู้เอาประกัน PA">
+            <div class="claim-pa-school-summary"><div class="claim-pa-context-bar"><p><span><span class="material-icons-round" aria-hidden="true">check_circle</span>สถานศึกษาที่เลือก</span><strong id="claimPaSelectedContext" class="claim-pa-selected-context"></strong><small id="claimPaSelectedContextDetail"></small></p><button type="button" id="claimPaChangeSchool">เปลี่ยนสถานศึกษา</button></div>
+              <details id="claimPaSchoolDetails" class="claim-pa-school-details"><summary>ดูข้อมูลสถานศึกษา <span class="material-icons-round" aria-hidden="true">expand_more</span></summary>
+                <dl class="claim-pa-school-facts" aria-label="ข้อมูลสถานศึกษา"><div><dt>จังหวัดสถานศึกษา</dt><dd id="claimPaSchoolProvince">-</dd></div><div><dt>แผน</dt><dd id="claimPaSchoolPlan">-</dd></div><div><dt>วันที่เริ่มคุ้มครอง</dt><dd id="claimPaSchoolStart">-</dd></div><div><dt>วันที่สิ้นสุดความคุ้มครอง</dt><dd id="claimPaSchoolEnd">-</dd></div><div><dt>สถานะ</dt><dd id="claimPaSchoolStatus">-</dd></div></dl>
+                <dl class="claim-pa-school-location" aria-label="ที่อยู่สถานศึกษา"><div><dt>ที่อยู่สถานศึกษา</dt><dd id="claimPaSchoolAddressLine">-</dd></div></dl>
+              </details></div>
+            <h3 id="claimPaInsuredHeading"><span class="claim-pa-step-number" aria-hidden="true">2</span><span id="claimPaInsuredHeadingText">ค้นหาผู้เอาประกัน</span></h3>
+            <div id="claimPaInsuredSearchWorkspace">
+            <form id="claimPaInsuredSearchForm" novalidate>
+              <label><span>ค้นหาด้วย</span><select id="claimPaInsuredType" required><option value="name">ชื่อและนามสกุล</option><option value="idCard">เลขบัตรประชาชน</option><option value="passport">Passport/GCode</option><option value="studentRef">เลขประจำตัวผู้เอาประกัน</option></select></label>
+              <label id="claimPaInsuredKeywordField" class="hidden"><span>ระบุคำค้นหา <b>*</b></span><input id="claimPaInsuredKeyword" type="text" placeholder="ระบุคำค้นหา" disabled><small id="claimPaInsuredKeywordError" class="hidden">กรุณาระบุคำค้นหา</small></label>
+              <div id="claimPaNameFields" class="claim-pa-name-fields"><label><span>ชื่อ <b>*</b></span><input id="claimPaFirstName" type="text" placeholder="ระบุชื่อ"><small id="claimPaFirstNameError" class="hidden">กรุณาระบุชื่อ</small></label><label><span>นามสกุล <b>*</b></span><input id="claimPaLastName" type="text" placeholder="ระบุนามสกุล"><small id="claimPaLastNameError" class="hidden">กรุณาระบุนามสกุล</small></label></div>
+              <button type="submit"><span class="material-icons-round" aria-hidden="true">search</span>ค้นหารายชื่อ</button>
+            </form>
+            <div id="claimPaInsuredDemoExamples" class="claim-pa-school-demo-examples" hidden><span>ลองค้นหาด้วยชื่อ Demo</span><div id="claimPaInsuredDemoButtons" class="claim-pa-school-demo-buttons" role="group" aria-label="ตัวอย่างชื่อและนามสกุลผู้เอาประกัน Demo"></div></div>
+            <div id="claimPaInsuredResultSummary" class="claim-pa-insured-result-summary" hidden><strong id="claimPaInsuredResultCount"></strong></div>
+            <div id="claimPaSchoolResults" class="claim-pa-insured-results" aria-live="polite" hidden></div>
+            <div id="claimPaSchoolPagination" class="claim-pa-school-pagination hidden"><span id="claimPaSchoolPageNumber">หน้า 1</span><label>ข้อมูลต่อหน้า <select id="claimPaSchoolPageSize"><option value="10">10</option><option value="20">20</option><option value="50">50</option></select></label><span id="claimPaSchoolCount">0-0 จาก 0</span><button type="button" id="claimPaSchoolPrev" aria-label="หน้าก่อนหน้า" disabled>‹</button><button type="button" id="claimPaSchoolNextPage" aria-label="หน้าถัดไป" disabled>›</button></div>
+            </div>
+            <section id="claimPaSelectedInsured" class="claim-pa-selected-insured" aria-label="ประวัติการเคลม" hidden>
+              <div class="claim-pa-history-heading"><div><h4>ประวัติการเคลม</h4><p id="claimPaSelectedInsuredName"></p></div><span id="claimPaSelectedHistoryCount"></span><button type="button" id="claimPaChangeInsured">เลือกรายชื่ออื่น</button></div>
+              <div id="claimPaSelectedHistoryList" class="claim-pa-history-list"></div>
+              <div class="claim-pa-selected-insured-actions"><button type="button" id="claimPaContinueClaim">แจ้งเคลม</button></div>
+            </section>
+          </section>
+        </section>
+      </section>
+
       <!-- Screen 3: Monitor - บันทึกเคลม -->
       <section id="claimMonitorPage" class="page hidden px-1 py-2 lg:px-1 lg:py-3 xl:px-1 xl:py-4">
         <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-card">
+          <nav class="claim-product-switcher" aria-label="เลือกการค้นหาตามผลิตภัณฑ์">
+            <button type="button" data-product="all" aria-pressed="true"><span class="material-icons-round" aria-hidden="true">groups</span>ค้นหาทั้งหมด</button>
+            <button type="button" data-product="PH" aria-pressed="false"><span class="material-icons-round" aria-hidden="true">favorite</span>แจ้งเคลม PH</button>
+            <button type="button" data-product="PA" aria-pressed="false"><span class="material-icons-round" aria-hidden="true">school</span>แจ้งเคลม PA</button>
+          </nav>
           <div class="claim-monitor-header mb-4">
             <div>
-              <h3 class="text-2xl font-extrabold text-slate-800">Monitor - บันทึกเคลม</h3>
+              <h3 id="claimMonitorHeading" class="text-2xl font-extrabold text-slate-800">Monitor - บันทึกเคลม</h3>
               <p class="text-lg font-semibold text-slate-500">ค้นหาผู้เอาประกันเพื่อบันทึกเคลม</p>
             </div>
             <aside class="claim-limit-card" aria-label="วงเงินคงเหลือผู้คีย์เคลม">
@@ -9786,22 +9853,19 @@ body > .min-h-screen > main,
               </select>
             </label>
             <label>
-              <span class="mb-1 block text-lg font-bold text-slate-500">คำค้นหา</span>
+              <span id="claimKeywordLabel" class="mb-1 block text-lg font-bold text-slate-500">คำค้นหา</span>
               <input id="claimKeyword" value="" class="h-12 w-full rounded-lg border border-slate-300 bg-white px-4 text-xl font-semibold outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100" />
             </label>
             <button type="submit" class="mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 text-xl font-bold text-white transition hover:bg-brand-700"><span class="material-icons-round">search</span>ค้นหา</button>
             <button type="button" id="claimClearBtn" class="mt-auto h-12 rounded-lg border border-red-300 bg-white px-5 text-xl font-bold text-red-700 transition hover:bg-red-50">ล้างค่า</button>
 
-            <div id="claimContextFilters" class="lg:col-span-4 rounded-xl bg-brand-25 p-4 ring-1 ring-brand-100">
-              <label class="block max-w-[480px]">
-                <span class="mb-1 block text-lg font-bold text-slate-500">ผลิตภัณฑ์</span>
-                <select id="claimContextProduct" class="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-lg font-semibold outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100">
+            <div id="claimContextFilters" class="hidden">
+              <select id="claimContextProduct" hidden aria-hidden="true" tabindex="-1">
                   <option value="">ทั้งหมด</option><option value="PH">PH</option><option value="PA">PA</option>
-                </select>
-              </label>
+              </select>
             </div>
 
-            <label class="lg:col-span-4 inline-flex w-fit items-center gap-2 rounded-xl bg-slate-50 px-4 py-2 text-xl font-bold text-slate-600 ring-1 ring-slate-200">
+            <label id="advancedSearchControl" class="lg:col-span-4 inline-flex w-fit items-center gap-2 rounded-xl bg-slate-50 px-4 py-2 text-xl font-bold text-slate-600 ring-1 ring-slate-200">
               <input id="advancedSearchToggle" type="checkbox" class="h-5 w-5" /> ค้นหาแบบละเอียด
             </label>
             <div id="advancedSearchPanel" class="hidden lg:col-span-4 grid gap-3 rounded-xl bg-brand-25 p-4 ring-1 ring-brand-100 md:grid-cols-3">
@@ -9810,6 +9874,10 @@ body > .min-h-screen > main,
               <label><span class="text-lg font-bold text-slate-500">ชื่อสถานศึกษา</span><select class="mt-1 h-11 w-full rounded-lg border border-slate-300 px-3 text-xl"><option>--- เลือก ---</option><option>โรงเรียนแพ่งพิทยาภูมิ</option></select></label>
             </div>
           </form>
+          <section id="claimPhDemoExamples" class="claim-ph-demo-examples" aria-label="ตัวอย่างการค้นหาผู้เอาประกัน PH" hidden>
+            <div class="claim-ph-demo-heading"><span class="material-icons-round" aria-hidden="true">science</span><div><strong>ตัวอย่างการค้นหา PH</strong><small>กดตัวอย่างเพื่อกรอกคำค้นและดูผลลัพธ์</small></div><span class="claim-ph-demo-badge">Demo</span></div>
+            <div id="claimPhDemoButtons" class="claim-ph-demo-buttons"></div>
+          </section>
         </section>
 
         <section id="claimResultSection" class="mt-3 hidden">
@@ -13690,7 +13758,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
 
 
     /* ===== Claim workflow screens ===== */
-    const claimPages = ["claimMonitorPage", "claimSearchPage", "claimSearchInsuredDetailPage", "claimRecordPhDetailPage", "transferTrackingPage", "transferClaimDetailPage", "considerPage", "considerHospitalAdditionalTransferPage", "considerHospitalAdditionalTransferDetailPage", "considerCustomerDetailPage", "considerHospitalOpdHalfPage", "considerHospitalOpdFullPage", "considerDeathPage", "considerDeathDetailPage", "billingClaimPage", "claimEntryPage", "claimCalcPage", "documentPage", "ocrPage", "paymentPage"];
+    const claimPages = ["claimProductSelectionPage", "claimPaSchoolSearchPage", "claimMonitorPage", "claimSearchPage", "claimSearchInsuredDetailPage", "claimRecordPhDetailPage", "transferTrackingPage", "transferClaimDetailPage", "considerPage", "considerHospitalAdditionalTransferPage", "considerHospitalAdditionalTransferDetailPage", "considerCustomerDetailPage", "considerHospitalOpdHalfPage", "considerHospitalOpdFullPage", "considerDeathPage", "considerDeathDetailPage", "billingClaimPage", "claimEntryPage", "claimCalcPage", "documentPage", "ocrPage", "paymentPage"];
     const claimSteps = [
       ["assignment", "บันทึกเคลม"],
       ["upload_file", "แนบเอกสาร"],
@@ -14226,6 +14294,8 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
       const keyword = normalizeSearchText(document.getElementById("claimKeyword")?.value || "");
       if (!keyword) return claimMonitorRows;
       return claimMonitorRows.filter(row => {
+        if (type.includes("ชื่อสถานศึกษา")) return normalizeSearchText(row.school).includes(keyword);
+        if (type.includes("บัตรประชาชนผู้เอาประกัน/Passport")) return normalizeSearchText(row.idCard).includes(keyword) || normalizeSearchText(row.passport).includes(keyword);
         if (type.includes("บัตรประชาชน")) return normalizeSearchText(row.idCard).includes(keyword);
         if (type.includes("ApplicationID")) return normalizeSearchText(row.appId).includes(keyword);
         if (type.includes("นักเรียน")) return normalizeSearchText(row.appId).includes(keyword) || normalizeSearchText(row.studentRef).includes(keyword);
@@ -14506,6 +14576,19 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     window.returnToClaimEntryFromCalc = returnToClaimEntryFromCalc;
+
+    function showClaimProductSelectionPage() {
+      window.ClaimMonitorContextFilters?.reset();
+      showClaimPage("claimProductSelectionPage", "แจ้งเคลม", "แจ้งเคลม / เลือกผลิตภัณฑ์", 0);
+      setClaimSubmenuActive("newClaim");
+    }
+
+    function showClaimPaSchoolSearchPage(reset = true) {
+      showClaimPage("claimPaSchoolSearchPage", "แจ้งเคลม PA", "แจ้งเคลม / แจ้งเคลม PA", 0);
+      setClaimSubmenuActive("newClaim");
+      if (reset) window.ClaimPaSchoolSearch?.reset();
+      window.ClaimMonitorContextFilters?.syncProductSwitchers();
+    }
 
     function showClaimMonitor(reset = true, entryMode = claimMonitorEntryMode) {
       claimMonitorEntryMode = entryMode === "hospital" ? "hospital" : "customer";
@@ -16358,7 +16441,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
             </div>
           </td>
           <td class="px-4 py-3 font-bold text-brand-700 underline">${row.appId}</td>
-          <td class="px-4 py-3 font-bold">${row.name}</td>
+          <td class="px-4 py-3 font-bold"><button type="button" onclick="selectClaimMonitorRow(${i})" class="text-left text-brand-700 underline underline-offset-2 hover:text-brand-900 focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600" aria-label="เลือกผู้เอาประกัน ${row.name} เพื่อดูรายละเอียดและประวัติการเคลม">${row.name}</button></td>
           <td class="px-4 py-3 text-center">${row.product}</td>
           <td class="px-4 py-3 text-center">${row.plan}</td>
           <td class="px-4 py-3">${row.start}</td>
@@ -16376,7 +16459,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
             <div class="mb-3 flex items-start justify-between gap-3">
               <div>
                 <span class="rounded-full bg-brand-50 px-3 py-1 text-lg font-bold text-brand-700">${row.product}</span>
-                <h3 class="mt-2 text-2xl font-extrabold">${row.name}</h3>
+                <h3 class="mt-2 text-2xl font-extrabold"><button type="button" onclick="selectClaimMonitorRow(${i})" class="text-left text-brand-700 underline underline-offset-2 hover:text-brand-900 focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600" aria-label="เลือกผู้เอาประกัน ${row.name} เพื่อดูรายละเอียดและประวัติการเคลม">${row.name}</button></h3>
                 <p class="text-xl font-bold text-brand-700">AppID: ${row.appId}</p>
                 <p class="text-sm font-semibold text-slate-500">เลขบัตรประชาชน: ${row.idCard}</p>
                 ${row.school && row.school !== '-' ? `<p class="text-sm font-semibold text-slate-500">สถานศึกษา: ${row.school}</p>` : ""}
@@ -21780,7 +21863,9 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
     document.getElementById("menuClaim").addEventListener("click", () => {
       setConsiderSubmenuExpanded(false);
       setBillingSubmenuExpanded(false);
-      const isClaimActive = !document.getElementById("claimMonitorPage")?.classList.contains("hidden")
+      const isClaimActive = !document.getElementById("claimProductSelectionPage")?.classList.contains("hidden")
+        || !document.getElementById("claimPaSchoolSearchPage")?.classList.contains("hidden")
+        || !document.getElementById("claimMonitorPage")?.classList.contains("hidden")
         || !document.getElementById("transferTrackingPage")?.classList.contains("hidden")
         || !document.getElementById("claimEntryPage")?.classList.contains("hidden")
         || !document.getElementById("documentPage")?.classList.contains("hidden")
@@ -21790,10 +21875,15 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
         toggleClaimSubmenu();
       } else {
         setClaimSubmenuExpanded(true);
-        showClaimMonitor(true, "customer");
+        if (window.ClaimMonitorContextFilters?.openProductSearch) window.ClaimMonitorContextFilters.openProductSearch("all");
+        else showClaimMonitor(true, "customer");
       }
     });
-    document.getElementById("submenuNewClaim")?.addEventListener("click", () => { setClaimSubmenuExpanded(true); showClaimMonitor(true, "customer"); });
+    document.getElementById("submenuNewClaim")?.addEventListener("click", () => {
+      setClaimSubmenuExpanded(true);
+      if (window.ClaimMonitorContextFilters?.openProductSearch) window.ClaimMonitorContextFilters.openProductSearch("all");
+      else showClaimMonitor(true, "customer");
+    });
     document.getElementById("submenuHospitalClaim")?.addEventListener("click", () => { setClaimSubmenuExpanded(true); showHospitalClaimMonitor(); });
     document.getElementById("submenuSearchClaim")?.addEventListener("click", () => { setClaimSubmenuExpanded(true); showClaimRecordSearchPage(); });
     document.getElementById("menuClaimWork")?.addEventListener("click", () => {
@@ -29044,7 +29134,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
                 <td class="px-5 py-5 text-center text-lg font-medium text-slate-700">DOC690600229</td>
                 <td class="px-5 py-5 text-center text-lg font-semibold text-slate-700">เอกสารประกอบการพิจารณาเคลม</td>
                 <td class="px-5 py-5 text-center">
-                  <button type="button" onclick="if(typeof scanDoc==='function') scanDoc('other')" class="inline-flex min-w-[170px] items-center justify-center rounded-xl bg-brand-600 px-7 py-3 text-lg font-extrabold text-white shadow-sm hover:bg-brand-700">สแกนเอกสาร</button>
+                  <button type="button" data-consider-step3-scan class="inline-flex min-w-[170px] items-center justify-center rounded-xl bg-brand-600 px-7 py-3 text-lg font-extrabold text-white shadow-sm hover:bg-brand-700"><span class="material-icons-round mr-1" aria-hidden="true">scanner</span>สแกนเอกสาร</button>
                 </td>
                 <td class="px-5 py-5 text-center text-lg font-medium text-slate-700">0</td>
                 <td class="px-5 py-5 text-center">
@@ -29086,7 +29176,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
               <tr data-scan-doc-row="${modeLabel}-${index}" class="${index % 2 === 0 ? 'bg-white' : 'bg-slate-50/60'} border-b border-slate-200 last:border-b-0">
                 <td class="px-3 py-3 align-middle text-base font-bold text-slate-700">${name}</td>
                 <td class="px-3 py-3 align-middle text-center">
-                  <button type="button" class="inline-flex min-w-[118px] items-center justify-center gap-1.5 rounded-lg bg-brand-600 px-3 py-2 text-base font-extrabold text-white shadow-sm transition hover:bg-brand-700">
+                  <button type="button" data-consider-step3-scan class="inline-flex min-w-[118px] items-center justify-center gap-1.5 rounded-lg bg-brand-600 px-3 py-2 text-base font-extrabold text-white shadow-sm transition hover:bg-brand-700">
                     <span class="material-icons-round !text-[18px]">scanner</span>สแกนเอกสาร
                   </button>
                 </td>
@@ -29247,7 +29337,7 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
             ${customerDocuments.map(document => `<tr class="border-b border-slate-200">
               <td class="px-3 py-3 text-center">${document.code || '-'}</td>
               <td class="px-3 py-3 text-center">${document.name || '-'}</td>
-              <td class="px-3 py-3 text-center"><button class="rounded-lg bg-brand-600 px-6 py-2 font-bold text-white">สแกนเอกสาร</button></td>
+              <td class="px-3 py-3 text-center"><button type="button" data-consider-step3-scan class="customer-scan-btn rounded-lg bg-brand-600 px-6 py-2 font-bold text-white">สแกนเอกสาร</button></td>
               <td class="px-3 py-3 text-center">1</td>
               <td class="px-3 py-3 text-center"><button class="mx-auto grid h-9 w-9 place-items-center rounded-full bg-brand-100 text-brand-700"><span class="material-icons-round">visibility</span></button></td>
             </tr>`).join('')}
@@ -39263,11 +39353,13 @@ h1,h2,h3,h4,h5,h6,.card-title,.section-title{font-weight:700!important}
   }
 
   function renderRemainingLimit(){
-    const target = document.getElementById('claimRemainingLimitAmount');
-    if(!target) return;
-    target.innerHTML = 'THB&nbsp;&nbsp;' + formatAmount(getRemainingLimit());
-    target.dataset.initialLimit = String(INITIAL_LIMIT);
-    target.dataset.transferAmount = String(resolveTransferAmount());
+    const targets = [document.getElementById('claimRemainingLimitAmount'), document.getElementById('claimPaRemainingLimitAmount')];
+    targets.forEach(function(target){
+      if(!target) return;
+      target.innerHTML = 'THB&nbsp;&nbsp;' + formatAmount(getRemainingLimit());
+      target.dataset.initialLimit = String(INITIAL_LIMIT);
+      target.dataset.transferAmount = String(resolveTransferAmount());
+    });
   }
 
   // อัปเดตทันทีเมื่อผู้ใช้กรอกหรือแก้ไขยอดเงินโอน
@@ -54305,8 +54397,8 @@ label > b:only-child,
  * The Version card renders only from these constants.
  */
 window.CLAIM_AGENT_BUILD = Object.freeze({
-  version: "954",
-  updatedAt: "19/12/2026 17:02:51"
+  version: "991",
+  updatedAt: "21/12/2026 23:11:49"
 });
 
 (function renderClaimAgentBuildInfo(){
@@ -63935,8 +64027,10 @@ button[data-hospital-decision-save-v281="true"]:disabled{
 <script src="js/mock-data/claim-search.mock.js"></script>
 <script src="js/menu-claim-work-search.js"></script>
 
-<!-- แจ้งเคลม > Claim Monitor: ตัวกรอง Product / Claim Type / Treatment / Status -->
-<script src="js/claim-monitor-context-filters.js?v=893"></script>
+<!-- แจ้งเคลม > Claim Monitor: เลือกผลิตภัณฑ์ก่อนค้นหา -->
+<script src="js/claim-monitor-context-filters.js?v=984"></script>
+<script src="js/menu-claim-ph-demo-search.js?v=985"></script>
+<script src="js/menu-claim-pa-school-search.js?v=991"></script>
 
 <!-- Claim Detail: composable mock data and appId resolver -->
 <script src="js/mock-data/claim-detail.mock.js"></script>
@@ -63957,6 +64051,7 @@ button[data-hospital-decision-save-v281="true"]:disabled{
 
 <!-- พิจารณาเคลม Customer/Hospital และ Hospital Billing > Step 3: wording และสรุปค่าใช้จ่าย -->
 <script src="js/menu-consider-step3-wording.js"></script>
+<script src="js/menu-consider-step3-document-scan.js?v=980"></script>
 
 <!-- แจ้งเคลม > ติดตามการโอนเงิน > รายละเอียด: functional history tabs -->
 <script src="js/transfer-claim-detail-tabs.js?v=849"></script>
@@ -63967,6 +64062,8 @@ button[data-hospital-decision-save-v281="true"]:disabled{
 <link rel="stylesheet" href="css/eligibility-shared-benefits.css?v=1">
 <link rel="stylesheet" href="css/menu-eligibility-day-case-note.css?v=484">
 <link rel="stylesheet" href="css/claim-record-product-selector.css?v=1">
+<link rel="stylesheet" href="css/claim-monitor-product-buttons.css?v=984">
+<link rel="stylesheet" href="css/menu-claim-pa-school-search.css?v=991">
 <link rel="stylesheet" href="css/menu-claim-record-search.css?v=371">
 
 <!-- แจ้งเคลม > ค้นหาการแจ้งเคลม > ดูรายละเอียด: accessible tabs and matching detail visual -->
@@ -65651,7 +65748,7 @@ button[data-hospital-decision-save-v281="true"]:disabled{
 <link rel="stylesheet" href="css/menu-form-downloads.css?v=738">
 <script src="js/menu-form-downloads.js?v=738"></script>
 <script src="js/menu-consider-death-place.js?v=570"></script>
-<script src="js/data/home-announcements.js?v=856"></script>
+<script src="js/data/home-announcements.js?v=991"></script>
 <script src="js/menu-home-announcements.js?v=468"></script>
 <script src="js/menu-hospital-status-mocks.js?v=505"></script>
 <link rel="stylesheet" href="css/menu-hospital-status-mocks.css?v=506" />
