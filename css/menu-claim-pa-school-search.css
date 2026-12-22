@@ -1,0 +1,266 @@
+/* แจ้งเคลม PA: ขั้นเลือกสถานศึกษาและค้นหารายชื่อในโครงสี ClaimAgent */
+#claimPaSchoolSearchPage .claim-pa-school-card {
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: #193247;
+}
+#claimPaSchoolSearchPage .claim-pa-limit-row { display: flex; justify-content: flex-end; margin-bottom: 26px; }
+#claimPaSchoolSearchPage .claim-limit-card { display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: stretch; width: 292px; min-width: 245px; min-height: 66px; margin-left: auto; overflow: hidden; border: 1px solid #d7e5f5; border-radius: 12px; background: linear-gradient(135deg, #fff 0%, #f8fbff 100%); box-shadow: 0 8px 20px rgb(15 23 42 / 7%); }
+#claimPaSchoolSearchPage .claim-limit-icon-wrap { display: flex; align-items: center; justify-content: center; padding: 7px 6px; background: linear-gradient(180deg, #4f8fd5 0%, #2f76c1 100%); }
+#claimPaSchoolSearchPage .claim-limit-icon-box { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgb(255 255 255 / 14%); color: #fff; }
+#claimPaSchoolSearchPage .claim-limit-icon-box .material-icons-round { font-size: 24px !important; }
+#claimPaSchoolSearchPage .claim-limit-content { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 7px 10px 7px 11px; }
+#claimPaSchoolSearchPage .claim-limit-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+#claimPaSchoolSearchPage .claim-limit-label { color: #7b8794; font-size: 11px; font-weight: 900; line-height: 1.15; white-space: nowrap; }
+#claimPaSchoolSearchPage .claim-limit-more { color: #9aa8b8; font-size: 16px !important; }
+#claimPaSchoolSearchPage .claim-limit-amount { color: #2f6fb7; font-size: 17px; font-weight: 900; letter-spacing: .01em; line-height: 1.15; }
+#claimPaSchoolSearchPage :is(.claim-pa-stage, .claim-pa-insured-section) { width: 100%; max-width: none; box-sizing: border-box; }
+#claimPaSchoolSearchPage :is(.claim-pa-stage, .claim-pa-insured-section) {
+  margin: 0 0 20px;
+  padding: 28px;
+  border: 1px solid #d5e1eb;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(25 50 71 / 5%);
+}
+#claimPaSchoolSearchPage :is(.claim-pa-stage, .claim-pa-insured-section).hidden,
+#claimPaSchoolSearchPage .claim-pa-school-pagination.hidden,
+#claimPaSchoolSearchPage :is(#claimPaInsuredKeywordField, #claimPaNameFields).hidden { display: none !important; }
+#claimPaSchoolSearchPage :is(.claim-pa-stage, .claim-pa-insured-section) h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: #183650;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+#claimPaSchoolSearchPage #claimPaInsuredHeading[hidden] { display: none !important; }
+#claimPaSchoolSearchPage .claim-pa-step-hint { margin: -5px 0 24px 52px; color: #526679; font-size: 16px; line-height: 1.45; }
+#claimPaSchoolSearchPage .claim-pa-step-number {
+  display: inline-grid;
+  flex: 0 0 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #1458d6;
+  color: #fff;
+  font-size: 20px;
+}
+#claimPaSchoolSearchPage :is(#claimPaSchoolSearchForm, #claimPaInsuredSearchForm) { display: grid; align-items: start; gap: 16px; }
+#claimPaSchoolSearchPage #claimPaSchoolSearchForm { grid-template-columns: minmax(170px, 220px) minmax(190px, 260px) minmax(0, 1fr); }
+#claimPaSchoolSearchPage #claimPaInsuredSearchForm { grid-template-columns: minmax(210px, 245px) minmax(300px, 1fr) 180px; align-items: end; }
+#claimPaSchoolSearchPage :is(#claimPaSchoolSearchForm, #claimPaInsuredSearchForm) label { display: grid; gap: 7px; min-width: 0; color: #253c52; font-size: 16px; font-weight: 700; }
+#claimPaSchoolSearchPage :is(#claimPaSchoolSearchForm, #claimPaInsuredSearchForm) label b { color: #b42318; }
+#claimPaSchoolSearchPage :is(#claimPaSchoolSearchForm, #claimPaInsuredSearchForm) label small { color: #526679; font-size: 14px; font-weight: 500; }
+#claimPaSchoolSearchPage :is(#claimPaSchoolSearchForm, #claimPaInsuredSearchForm) label small.hidden { display: none !important; }
+#claimPaSchoolSearchPage :is(#claimPaSchoolSearchForm, #claimPaInsuredSearchForm) :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  height: 56px !important;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid #9aafc0;
+  border-radius: 9px;
+  background: #fff;
+  color: #193247;
+  font-size: 18px !important;
+}
+#claimPaSchoolSearchPage #claimPaSchoolSearchForm :is(input, select) { height: 64px !important; }
+#claimPaSchoolSearchPage #claimPaAcademicYear { font-weight: 700; }
+#claimPaSchoolSearchPage .claim-pa-search-input { position: relative; display: block; }
+#claimPaSchoolSearchPage .claim-pa-search-input > .material-icons-round { position: absolute; top: 18px; left: 16px; color: #526679; font-size: 28px; pointer-events: none; }
+#claimPaSchoolSearchPage #claimPaSchoolKeyword { padding-left: 51px !important; }
+#claimPaSchoolSearchPage :is(#claimPaSchoolSearchForm, #claimPaInsuredSearchForm) :is(input, select):focus-visible,
+#claimPaSchoolSearchPage :is(.claim-pa-context-bar button, .claim-pa-school-demo-buttons button, .claim-pa-school-matches button, .claim-pa-insured-results button):focus-visible { outline: 3px solid #9fc1ff; outline-offset: 2px; }
+#claimPaSchoolSearchPage :is(#claimPaSchoolSearchForm, #claimPaInsuredSearchForm) .claim-pa-school-invalid { border-color: #b42318; }
+#claimPaSchoolSearchPage :is(#claimPaSchoolSearchForm, #claimPaInsuredSearchForm) .claim-pa-school-invalid + small { color: #a9251a; font-weight: 700; }
+#claimPaSchoolSearchPage #claimPaInsuredSearchForm button[type="submit"] { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 56px !important; padding: 0 16px; border-radius: 9px; background: #1458d6; color: #fff; font-size: 18px !important; font-weight: 700; white-space: nowrap; cursor: pointer; }
+#claimPaSchoolSearchPage #claimPaInsuredSearchForm button[type="submit"]:hover { background: #124ab3; }
+#claimPaNameFields:not(.hidden) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#claimPaSchoolSearchPage .claim-pa-results-heading { margin: 20px 0 8px; color: #526679; font-size: 16px; font-weight: 700; }
+#claimPaSchoolSearchPage :is(#claimPaSchoolMatchesStatus, #claimPaSchoolMatches)[hidden] { display: none !important; }
+#claimPaSchoolSearchPage .claim-pa-school-matches { display: grid; gap: 10px; }
+#claimPaSchoolSearchPage .claim-pa-school-matches button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 78px;
+  padding: 16px 20px;
+  border: 1px solid #bacddd;
+  border-radius: 10px;
+  background: #fff;
+  color: #193247;
+  text-align: left;
+  cursor: pointer;
+}
+#claimPaSchoolSearchPage .claim-pa-school-matches button:hover { border-color: #1458d6; background: #eef5ff; }
+#claimPaSchoolSearchPage .claim-pa-choice-icon { display: inline-grid; flex: 0 0 48px; place-items: center; width: 48px; height: 48px; border-radius: 10px; background: #e9f1ff; color: #1458d6; font-size: 26px; }
+#claimPaSchoolSearchPage .claim-pa-choice-copy,
+#claimPaSchoolSearchPage .claim-pa-insured-result-main { display: grid; flex: 1; gap: 3px; min-width: 0; }
+#claimPaSchoolSearchPage :is(.claim-pa-choice-copy, .claim-pa-insured-result-main) strong { font-size: 19px; font-weight: 750; overflow-wrap: anywhere; }
+#claimPaSchoolSearchPage :is(.claim-pa-choice-copy, .claim-pa-insured-result-main) small,
+#claimPaSchoolSearchPage .claim-pa-insured-result-main > span { color: #526679; font-size: 15px; overflow-wrap: anywhere; }
+#claimPaSchoolSearchPage .claim-pa-choice-arrow { flex: 0 0 auto; margin-left: auto; color: #1458d6; font-size: 26px; }
+#claimPaSchoolSearchPage .claim-pa-insured-result-choice { flex: 0 0 auto; color: #1458d6; font-size: 15px; font-weight: 700; }
+#claimPaSchoolSearchPage .claim-pa-school-empty { margin: 0; padding: 18px 20px; border-radius: 10px; background: #f3f6fa; color: #526679; font-size: 16px; }
+#claimPaSchoolSearchPage .claim-pa-school-summary { margin-bottom: 24px; overflow: hidden; border: 1px solid #bfd4ef; border-left: 5px solid #1458d6; border-radius: 14px; background: #fff; }
+#claimPaSchoolSearchPage .claim-pa-context-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 22px; background: #eef5ff; }
+#claimPaSchoolSearchPage .claim-pa-context-bar p { display: grid; gap: 3px; min-width: 0; margin: 0; }
+#claimPaSchoolSearchPage .claim-pa-context-bar p > span { display: inline-flex; align-items: center; gap: 6px; color: #315b8b; font-size: 15px; font-weight: 700; }
+#claimPaSchoolSearchPage .claim-pa-context-bar .material-icons-round { color: #1458d6; font-size: 18px; }
+#claimPaSchoolSearchPage .claim-pa-selected-context { color: #173f72; font-size: clamp(21px, 1.7vw, 25px); line-height: 1.3; overflow-wrap: anywhere; }
+#claimPaSchoolSearchPage .claim-pa-context-bar small { color: #526679; font-size: 14px; }
+#claimPaSchoolSearchPage .claim-pa-context-bar button { min-height: 50px; padding: 9px 16px; border: 1px solid #a9c4eb; border-radius: 9px; background: #fff; color: #1458d6; font-size: 16px; font-weight: 700; white-space: nowrap; }
+#claimPaSchoolSearchPage .claim-pa-context-bar button:hover { background: #e8f1ff; }
+#claimPaSchoolSearchPage .claim-pa-school-details { border-top: 1px solid #d8e5f4; }
+#claimPaSchoolSearchPage .claim-pa-school-details summary { display: flex; align-items: center; gap: 5px; width: fit-content; min-height: 46px; padding: 8px 22px; color: #1458d6; font-size: 15px; font-weight: 700; cursor: pointer; list-style: none; }
+#claimPaSchoolSearchPage .claim-pa-school-details summary::-webkit-details-marker { display: none; }
+#claimPaSchoolSearchPage .claim-pa-school-details summary:focus-visible { outline: 3px solid #9fc1ff; outline-offset: -3px; }
+#claimPaSchoolSearchPage .claim-pa-school-details summary .material-icons-round { font-size: 20px; transition: transform .15s ease; }
+#claimPaSchoolSearchPage .claim-pa-school-details[open] summary .material-icons-round { transform: rotate(180deg); }
+#claimPaSchoolSearchPage .claim-pa-school-facts { display: grid; grid-template-columns: 1.2fr 1.2fr repeat(3, minmax(0, 1fr)); margin: 0; padding: 15px 8px; border-top: 1px solid #d8e5f4; }
+#claimPaSchoolSearchPage .claim-pa-school-facts > div { min-width: 0; padding: 2px 14px; border-right: 1px solid #d9e5f2; }
+#claimPaSchoolSearchPage .claim-pa-school-facts > div:last-child { border-right: 0; }
+#claimPaSchoolSearchPage .claim-pa-school-facts dt { color: #526679; font-size: 14px; font-weight: 650; line-height: 1.35; }
+#claimPaSchoolSearchPage .claim-pa-school-facts dd { margin: 5px 0 0; color: #193247; font-size: 17px; font-weight: 750; line-height: 1.3; overflow-wrap: anywhere; }
+#claimPaSchoolSearchPage #claimPaSchoolStatus { color: #166442; }
+#claimPaSchoolSearchPage .claim-pa-school-location { margin: 0; padding: 13px 22px 15px; border-top: 1px solid #d8e5f4; }
+#claimPaSchoolSearchPage .claim-pa-school-location > div { display: flex; align-items: baseline; gap: 16px; min-width: 0; }
+#claimPaSchoolSearchPage .claim-pa-school-location dt { color: #526679; font-size: 14px; font-weight: 650; }
+#claimPaSchoolSearchPage .claim-pa-school-location dd { margin: 0; color: #193247; font-size: 16px; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+#claimPaSchoolSearchPage .claim-pa-school-demo-examples[hidden] { display: none !important; }
+#claimPaSchoolSearchPage #claimPaSchoolDemoExamples { display: grid; gap: 16px; margin-top: 28px; padding: 20px; border: 1px solid #d4e3f5; border-radius: 12px; background: #f5f9ff; }
+#claimPaSchoolSearchPage .claim-pa-school-demo-heading { display: flex; align-items: center; gap: 11px; color: #193247; }
+#claimPaSchoolSearchPage .claim-pa-school-demo-heading > .material-icons-round { display: grid; flex: 0 0 42px; place-items: center; width: 42px; height: 42px; border-radius: 10px; background: #e3efff; color: #1458d6; font-size: 24px; }
+#claimPaSchoolSearchPage .claim-pa-school-demo-heading div { display: grid; gap: 2px; }
+#claimPaSchoolSearchPage .claim-pa-school-demo-heading strong { font-size: 18px; }
+#claimPaSchoolSearchPage .claim-pa-school-demo-heading small { color: #526679; font-size: 15px; }
+#claimPaSchoolSearchPage #claimPaSchoolDemoButtons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+#claimPaSchoolSearchPage #claimPaSchoolDemoButtons button { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 98px; padding: 16px; border: 1px solid #b6cdec; border-radius: 10px; background: #fff; color: #193247; text-align: left; cursor: pointer; }
+#claimPaSchoolSearchPage #claimPaSchoolDemoButtons button:hover { border-color: #1458d6; background: #edf4ff; }
+#claimPaSchoolSearchPage #claimPaSchoolDemoButtons button > .material-icons-round { flex: 0 0 auto; color: #1458d6; font-size: 28px; }
+#claimPaSchoolSearchPage .claim-pa-demo-school-copy { display: grid; flex: 1; gap: 4px; min-width: 0; }
+#claimPaSchoolSearchPage .claim-pa-demo-school-copy strong { font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+#claimPaSchoolSearchPage .claim-pa-demo-school-copy small { color: #526679; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+#claimPaSchoolSearchPage .claim-pa-demo-school-action { display: inline-flex; align-items: center; flex: 0 0 auto; color: #1458d6; font-size: 15px; font-weight: 700; }
+#claimPaSchoolSearchPage .claim-pa-demo-school-action .material-icons-round { font-size: 20px; }
+#claimPaSchoolSearchPage #claimPaInsuredDemoExamples { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; color: #526679; font-size: 15px; }
+#claimPaSchoolSearchPage #claimPaInsuredDemoButtons { display: flex; flex-wrap: wrap; gap: 8px; }
+#claimPaSchoolSearchPage #claimPaInsuredDemoButtons button { min-height: 44px; padding: 7px 12px; border: 1px solid #b5c8d9; border-radius: 8px; background: #fff; color: #1458d6; font-size: 15px; font-weight: 700; cursor: pointer; }
+#claimPaSchoolSearchPage #claimPaInsuredDemoButtons button:hover { background: #eef5ff; }
+#claimPaSchoolSearchPage .claim-pa-insured-result-summary[hidden] { display: none !important; }
+#claimPaSchoolSearchPage .claim-pa-insured-result-summary { margin: 22px 0 12px; }
+#claimPaSchoolSearchPage .claim-pa-insured-result-summary strong { color: #173f72; font-size: 20px; font-weight: 800; }
+#claimPaSchoolSearchPage .claim-pa-insured-result-summary span { color: #526679; font-size: 15px; }
+#claimPaSchoolSearchPage .claim-pa-insured-results { margin-top: 18px; overflow-x: auto; border-radius: 12px; }
+#claimPaSchoolSearchPage .claim-pa-insured-results[hidden] { display: none !important; }
+#claimPaSchoolSearchPage .claim-pa-insured-result-summary + .claim-pa-insured-results { margin-top: 0; }
+#claimPaSchoolSearchPage :is(#claimPaInsuredSearchWorkspace, #claimPaSelectedInsured)[hidden] { display: none !important; }
+#claimPaSchoolSearchPage .claim-pa-selected-insured { border: 1px solid #d4e1ed; border-radius: 12px; overflow: hidden; background: #fff; }
+#claimPaSchoolSearchPage .claim-pa-history-heading { display: flex; align-items: center; gap: 14px; padding: 18px 22px; background: #f2f7ff; }
+#claimPaSchoolSearchPage .claim-pa-history-heading > div { flex: 1; min-width: 0; }
+#claimPaSchoolSearchPage .claim-pa-history-heading h4 { margin: 0; color: #183650; font-size: 21px; font-weight: 800; }
+#claimPaSchoolSearchPage .claim-pa-history-heading p { margin: 3px 0 0; color: #526679; font-size: 16px; }
+#claimPaSchoolSearchPage .claim-pa-history-heading span { color: #173f72; font-size: 15px; font-weight: 700; white-space: nowrap; }
+#claimPaSchoolSearchPage .claim-pa-history-heading button { min-height: 44px; padding: 8px 14px; border: 1px solid #a9c4eb; border-radius: 9px; background: #fff; color: #1458d6; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+#claimPaSchoolSearchPage .claim-pa-history-list { padding: 20px 22px 22px; }
+#claimPaSchoolSearchPage .claim-pa-history-table-wrap { overflow-x: auto; border: 1px solid #d4e1ed; border-radius: 10px; }
+#claimPaSchoolSearchPage .claim-pa-history-table { width: 100%; min-width: 850px; border-collapse: collapse; font-size: 16px; }
+#claimPaSchoolSearchPage .claim-pa-history-table th { padding: 13px 14px; background: #0b78b7; color: #fff; text-align: left; font-weight: 700; white-space: nowrap; }
+#claimPaSchoolSearchPage .claim-pa-history-table td { padding: 14px; border-top: 1px solid #e3eaf2; color: #193247; vertical-align: top; }
+#claimPaSchoolSearchPage .claim-pa-history-table td:nth-child(1), #claimPaSchoolSearchPage .claim-pa-history-table td:nth-child(2) { color: #1458d6; font-weight: 700; white-space: nowrap; }
+#claimPaSchoolSearchPage .claim-pa-history-table td:nth-child(n+4) { white-space: nowrap; }
+#claimPaSchoolSearchPage .claim-pa-history-table th:nth-child(n+5), #claimPaSchoolSearchPage .claim-pa-history-table td:nth-child(n+5) { text-align: right; }
+#claimPaSchoolSearchPage .claim-pa-history-table tbody tr:nth-child(even) { background: #f8fbff; }
+#claimPaSchoolSearchPage .claim-pa-history-empty { margin: 0; padding: 20px; border-radius: 10px; background: #f3f6fa; color: #526679; text-align: center; font-size: 16px; }
+#claimPaSchoolSearchPage .claim-pa-selected-insured-actions { display: flex; justify-content: flex-end; padding: 0 22px 22px; }
+#claimPaSchoolSearchPage .claim-pa-selected-insured-actions button { min-height: 48px; padding: 8px 24px; border-radius: 9px; background: #15803d; color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; }
+#claimPaSchoolSearchPage .claim-pa-selected-insured-actions button:hover { background: #166534; }
+#claimPaSchoolSearchPage :is(.claim-pa-history-heading button, .claim-pa-selected-insured-actions button):focus-visible { outline: 3px solid #9fc1ff; outline-offset: 2px; }
+#claimPaSchoolSearchPage .claim-pa-insured-table { width: 100%; min-width: 1260px; border-collapse: separate; border-spacing: 0; border: 1px solid #d4e1ed; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px rgb(25 50 71 / 5%); }
+#claimPaSchoolSearchPage .claim-pa-insured-table th { padding: 16px 14px; background: #0b78b7; color: #fff; font-size: 15px; font-weight: 700; line-height: 1.35; text-align: left; vertical-align: middle; }
+#claimPaSchoolSearchPage .claim-pa-insured-table th:first-child { border-top-left-radius: 9px; }
+#claimPaSchoolSearchPage .claim-pa-insured-table th:last-child { border-top-right-radius: 9px; }
+#claimPaSchoolSearchPage .claim-pa-insured-table td { padding: 17px 14px; border-top: 1px solid #e3eaf2; color: #193247; font-size: 16px; line-height: 1.4; vertical-align: middle; overflow-wrap: anywhere; }
+#claimPaSchoolSearchPage .claim-pa-insured-table td:nth-child(n+5) { white-space: nowrap; }
+#claimPaSchoolSearchPage .claim-pa-insured-table tbody tr:nth-child(even) td { background: #f8fbff; }
+#claimPaSchoolSearchPage .claim-pa-insured-table tbody tr:hover td { background: #f1f6ff; }
+#claimPaSchoolSearchPage .claim-pa-insured-table td:nth-child(2) { font-weight: 750; }
+#claimPaSchoolSearchPage .claim-pa-insured-table td:nth-child(4) { color: #166442; font-weight: 750; }
+#claimPaSchoolSearchPage .claim-pa-insured-table .claim-pa-select-insured { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 8px; background: #1458d6; color: #fff; font-size: 16px; font-weight: 750; line-height: 1.3; white-space: nowrap; cursor: pointer; }
+#claimPaSchoolSearchPage .claim-pa-insured-table .claim-pa-select-insured:hover { background: #124ab3; }
+#claimPaSchoolSearchPage .claim-pa-school-pagination { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 18px; margin-top: 16px; color: #526679; font-size: 14px; }
+#claimPaSchoolSearchPage .claim-pa-school-pagination label { display: inline-flex; align-items: center; gap: 6px; }
+#claimPaSchoolSearchPage .claim-pa-school-pagination select { padding: 5px 8px; }
+#claimPaSchoolSearchPage .claim-pa-school-pagination button { min-width: 32px; min-height: 38px; font-size: 24px; }
+#claimPaSchoolSearchPage .claim-pa-school-pagination button:disabled { color: #b9c3ce; }
+@media (max-width: 1180px) {
+  #claimPaSchoolSearchPage #claimPaSchoolSearchForm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #claimPaSchoolSearchPage #claimPaSchoolSearchForm > label:last-child { grid-column: 1 / -1; }
+  #claimPaSchoolSearchPage #claimPaSchoolDemoButtons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #claimPaSchoolSearchPage .claim-pa-school-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #claimPaSchoolSearchPage .claim-pa-school-facts > div { padding: 14px 16px; border-right: 0; border-bottom: 1px solid #d9e5f2; }
+  #claimPaSchoolSearchPage .claim-pa-school-facts > div:nth-child(odd) { border-right: 1px solid #d9e5f2; }
+  #claimPaSchoolSearchPage .claim-pa-school-facts > div:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+  #claimPaSchoolSearchPage #claimPaInsuredSearchForm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #claimPaSchoolSearchPage #claimPaInsuredSearchForm button[type="submit"] { grid-column: 1 / -1; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table { min-width: 0; border: 0; background: transparent; box-shadow: none; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table :is(thead, tbody, tr, td) { display: block; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table tbody { display: grid; gap: 14px; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table tr { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 14px; padding: 16px 18px; border: 1px solid #d4e1ed; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px rgb(25 50 71 / 6%); }
+  #claimPaSchoolSearchPage .claim-pa-insured-table td { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 11px 0; border-top: 1px solid #e3eaf2; background: transparent !important; text-align: left; white-space: normal !important; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table td::before { display: block; content: attr(data-label); color: #526679; font-size: 14px; font-weight: 700; line-height: 1.3; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table td:nth-child(2) { order: -3; grid-column: 1 / -1; padding-top: 0; border-top: 0; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table td:nth-child(2)::before { display: none; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table td:nth-child(1) { order: -2; grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 12px; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table td:nth-child(3),
+  #claimPaSchoolSearchPage .claim-pa-insured-table td:nth-child(4) { order: -1; grid-column: span 3; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table td:nth-child(n+5) { grid-column: span 2; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table td:last-child { grid-column: 1 / -1; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table .claim-pa-select-insured { width: 100%; }
+}
+@media (max-width: 640px) {
+  #claimPaSchoolSearchPage .claim-pa-history-heading { flex-wrap: wrap; }
+  #claimPaSchoolSearchPage .claim-pa-history-heading > div { flex-basis: calc(100% - 110px); }
+  #claimPaSchoolSearchPage .claim-pa-history-heading button { width: 100%; }
+  #claimPaSchoolSearchPage .claim-pa-history-list { padding: 14px; }
+  #claimPaSchoolSearchPage .claim-pa-selected-insured-actions button { width: 100%; }
+  #claimPaSchoolSearchPage .claim-pa-school-card { padding: 12px !important; }
+  #claimPaSchoolSearchPage .claim-limit-card { width: 100%; min-width: 0; max-width: none; grid-template-columns: 52px minmax(0, 1fr); }
+  #claimPaSchoolSearchPage .claim-limit-label { font-size: 12px; }
+  #claimPaSchoolSearchPage :is(.claim-pa-stage, .claim-pa-insured-section) { padding: 18px; }
+  #claimPaSchoolSearchPage .claim-pa-step-hint { margin: -5px 0 20px; }
+  #claimPaSchoolSearchPage #claimPaSchoolSearchForm,
+  #claimPaSchoolSearchPage #claimPaInsuredSearchForm { grid-template-columns: 1fr; }
+  #claimPaSchoolSearchPage #claimPaSchoolSearchForm > label:last-child { grid-column: auto; }
+  #claimPaSchoolSearchPage #claimPaSchoolDemoButtons { grid-template-columns: 1fr; }
+  #claimPaSchoolSearchPage #claimPaSchoolDemoExamples { padding: 16px; }
+  #claimPaNameFields:not(.hidden) { grid-template-columns: 1fr; }
+  #claimPaSchoolSearchPage .claim-pa-context-bar { align-items: flex-start; flex-direction: column; }
+  #claimPaSchoolSearchPage .claim-pa-context-bar button { width: 100%; }
+  #claimPaSchoolSearchPage .claim-pa-school-facts { padding: 8px 12px; }
+  #claimPaSchoolSearchPage .claim-pa-school-facts > div { padding: 12px 8px; }
+  #claimPaSchoolSearchPage .claim-pa-school-facts dt { font-size: 13px; }
+  #claimPaSchoolSearchPage .claim-pa-school-facts dd { font-size: 16px; }
+  #claimPaSchoolSearchPage .claim-pa-school-location { padding: 13px 20px; }
+  #claimPaSchoolSearchPage .claim-pa-school-location > div { display: block; }
+  #claimPaSchoolSearchPage .claim-pa-school-location dd { margin-top: 4px; }
+  #claimPaSchoolSearchPage .claim-pa-school-location dd { font-size: 16px; }
+  #claimPaSchoolSearchPage .claim-pa-insured-result-summary { align-items: flex-start; flex-direction: column; gap: 2px; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table tr { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 16px; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table td:nth-child(3),
+  #claimPaSchoolSearchPage .claim-pa-insured-table td:nth-child(4) { grid-column: span 1; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table td:nth-child(1) { display: grid; justify-content: stretch; }
+  #claimPaSchoolSearchPage .claim-pa-insured-table td:nth-child(n+5) { grid-column: span 2; }
+  #claimPaSchoolSearchPage .claim-pa-school-matches button { gap: 10px; padding: 14px; }
+  #claimPaSchoolSearchPage .claim-pa-choice-icon { display: none; }
+  #claimPaSchoolSearchPage .claim-pa-insured-result-choice { display: none; }
+}
